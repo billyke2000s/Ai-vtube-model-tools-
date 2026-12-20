@@ -2,9 +2,17 @@
 
 [Overview](../README.md) · [Porting checklist](porting.md) · [Runnable source map](../reference/README.md)
 
+This is the case study. For a different avatar, start with the [master guide](master-guide.md). Reuse the checks and the order of work. The vertex numbers, weights and millimetre measurements below belong to this project.
+
+## What Meshy supplied
+
+![Midnight Violet at the same angle, original animated GLB on the left and the finished avatar on the right](figures/source.webp)
+
+The visual reference was an animated GLB identified by its filename as a Meshy export. We took its surface, textures, silhouette and joint locations into the build. The three image maps were base colour, normals and metallic/roughness. The three action clips were `Running`, `Walking` and `Injured_Walk_Backward_inplace`. None supplied blink or speech morphs. The GLB has a Blender glTF exporter signature. The file alone cannot tell us whether the starting art was generated from text, from an image or uploaded for [rigging in Meshy](https://help.meshy.ai/en/articles/16231707-how-to-create-3d-animation-with-auto-rigging).
+
 ## What we started with
 
-The animated source supplied a recognisable head profile, short black bob, makeup, striped garment and body proportions. The earlier phone avatar supplied a VRM 0.x humanoid, hand geometry and weights, an expression vocabulary, spring roots and material settings. These were two separate private inputs. The documented reconstruction begins with those inputs. No earlier process for generating the donor rig is assumed.
+We used a separate, older phone avatar as a source of rig data. This let us preserve the shape of the head and bob from the GLB while keeping useful hand and humanoid work from the earlier VRM. Someone starting from a single file can [fit a new rig or keep the existing one](porting.md#3-repair-the-rest-pose).
 
 | Input | What the scripts found | What was retained |
 | --- | --- | --- |
@@ -72,6 +80,10 @@ The first close-up showed a flat tooth strip with dark divisions. [mouth13.py](.
 
 [violet15.py](../reference/violet15.py) expands the direct jaw range while compensating expression groups that shared that target. [close15.py](../reference/close15.py) keeps lip contact independent from jaw opening and propagates corrections into the mouth lining. The [measured response table](motion.md#measured-jaw-response) records the actual result at six input values.
 
+![Four matched mouth views at zero, ten, fifty and one hundred percent jaw input](figures/jaw.webp)
+
+*The final face shown at 0%, 10%, 50% and 100% direct jaw input. [How to measure the movement](motion.md#measured-jaw-response).*
+
 ## v16 · Sculpt the ear and fit the silver set
 
 The old ear silhouette had little steps around the outer rim and lobe. [sculpt16.py](../reference/sculpt16.py) smooths the original backing, moves seam duplicates together and fits a periodic spline in a local plane rotated 48°. A rounded helix, recesses and a continuous back give it thickness. The two polished studs keep the moving link's original pivot. [surface16.cpp](../reference/surface16.cpp) provides the palette and cleans the backing region.
@@ -82,6 +94,10 @@ The old ear silhouette had little steps around the outer rim and lobe. [sculpt16
 
 ## v17 · Repair the inner lock and make the jewellery switchable
 
+![Skin-coloured fragment between hair and lips in v16, repaired in v17](figures/hair.webp)
+
+*Left is v16 and right is v17. Both use the same 32° view.*
+
 A three-quarter view exposed a skin-coloured triangle and a thin line beside the lips. The colour came from an earlier facial bake spilling onto adjacent hair. A second, deeper surface was visible through the same gap. [hair17.cpp](../reference/hair17.cpp) and [violet17.py](../reference/violet17.py) repair the shared atlas in local 3D space and protect adjacent chart interiors. A special pass covers tiny mobile triangles whose UV footprint misses every pixel centre. [Reproduce the diagnosis](diagnostics.md#worked-example-with-a-skin-coloured-lock-of-hair).
 
 The v17 pass uses the same [portable switch editor](../tools/vrm_tools.py) and [configuration](../examples/silver.json) supplied here. It appends three independent binary controls. The old 68 expression definitions, existing accessor values, materials, skin and secondary animation data were checked against v16. The same case can be rebuilt from the two private inputs with [replay.sh](../reference/replay.sh).
@@ -89,6 +105,10 @@ The v17 pass uses the same [portable switch editor](../tools/vrm_tools.py) and [
 ## v18 · Rebuild the band and split the packages
 
 The v17 choker had a continuous mesh. The front dipped approximately 31 mm below the side peaks, so from the front the collar looked like two raised tabs. A check for open edges alone would accept that result. We also needed to test its silhouette. The second issue had a different cause. Three working VRM expressions did not give the user three tiles in VCam Camera’s Accessories tab.
+
+![Earlier V-shaped choker, fitted band, and a rear view of the closed band with the hair hidden](figures/collar.webp)
+
+*Left to right, the earlier deep dip, the smoother fitted version and an isolated high rear view. The last view reveals the clasp usually hidden under the hair.*
 
 ### Fit a smooth loop
 
@@ -102,6 +122,29 @@ The v17 choker had a continuous mesh. The front dipped approximately 31 mm below
 
 The Embedded build carries the three named meshes and hide expressions. The [VCam exporter](../tools/vcam_pack.py) reads that same final file, removes the selected items from a copy and emits one loose object per item. The original swinging cross remains part of the base rig. This keeps the ear and its motion intact when the cuff comes off. A detached choker cannot use the avatar’s live skin weights. See [VCam installation and limitations](vcam.md).
 
+![Same avatar with all three accessories hidden, then the clip and cuff visible, then the whole set visible](figures/switches.webp)
+
+*The cross stays on the ear throughout. These are visibility states rendered from the embedded VRM. The [Android guide](vcam.md) covers VCam’s own menu.*
+
 ## What varies on a rebuild
 
 The reference was replayed in a clean directory. It reproduced the triangle counts, joint counts, expression behaviour and targeted quality checks. UV packing, seam duplication, compressed image sizes and output bytes can differ from the incremental development build. Compare posed surfaces and the numerical checks before comparing file sizes. A vertex or texture pixel ID is only meaningful for the exact export it came from.
+
+## Measured results
+
+These are measurements of Midnight Violet 18. Use your avatar’s last good revision as its baseline.
+
+| Check | Full | Mobile |
+| --- | ---: | ---: |
+| Embedded triangles | 90,787 | 45,559 |
+| VCam base triangles | 74,888 | 38,006 |
+| Clip / cuff / choker triangles | 1,901 / 2,548 / 11,450 | 1,007 / 1,344 / 5,202 |
+| Embedded meshes / VCam base meshes | 20 / 17 | 20 / 17 |
+| Embedded expressions / VCam base expressions | 71 / 68 | 71 / 68 |
+| Skin joints / runtime spring joints on both avatars | 94 / 43 | 94 / 43 |
+| Embedded combinations exercised | 8 of 8 | 8 of 8 |
+| Poses checked for fitted collar clearance | 7 | 7 |
+| glTF validator errors / warnings per VRM | 0 / 1 | 0 / 1 |
+| glTF validator errors / warnings per loose GLB | 0 / 0 | 0 / 0 |
+
+The single VRM warning concerns the legacy `VRM` extension name. Each base matched the corresponding embedded avatar with all three items hidden from four angles. The collar test checks closure, shape and clearance while the head moves. The loose GLBs matched the respective fitted surfaces in the rest pose. Android placement and tracking are separate on-device checks. [Procedure, results and limits](diagnostics.md#release-checks).

@@ -1,114 +1,113 @@
-# AI VTuber Model Tools
+# Build your own 3D VTuber with AI
 
-An AI-assisted workflow for turning a textured character into a VRM avatar you can speak, blink and move with. Developed through [billyke2000s](https://github.com/billyke2000s)'s **Midnight Violet** project.
+Use your character, your files and the AI assistant you prefer. This guide takes you from a picture, an AI-generated 3D model or an existing avatar to a **VRM that can blink, speak and move**. It also shows how to fix one problem without losing the parts you like.
 
-The starting point was an animated GLB with a good likeness and a separate phone VRM with a usable humanoid rig. The hard part was preserving the face and hair while rebuilding the moving surfaces. This repository includes the working code, the measurements that drove each repair and a way to test a different avatar locally.
+**[Read the master guide](docs/master-guide.md)** · [Copy the starter prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point) · [Fix a specific problem](docs/diagnostics.md#fault-isolation) · [Open the local inspector](#look-at-the-moving-model)
 
-| What you have | Where to start |
+![Three views of the example avatar with a relaxed expression, a wink and smile, and a turn showing the ear and hair](docs/figures/portrait.webp)
+
+*Midnight Violet is the worked example. These are renders of the actual avatar. You can follow the guide without her files or an existing rig.*
+
+## Start with what you have
+
+| I have… | My first step |
 | --- | --- |
-| An Android avatar that needs individual **VCam Camera → Accessories** entries | [Build a VCam pack, import the items with Pro and test placement](docs/vcam.md) |
-| A VRM with a hat, glasses or jewellery | [Add independent switches inside one file](docs/switches.md) |
-| A GLB or VRM with a visual glitch | [Find the exact mesh, triangle and texture pixel](docs/diagnostics.md) |
-| A character that barely opens its mouth or deforms at the shoulders | [Tune expression bindings and motion](docs/motion.md) |
-| An AI-generated GLB, a rig, or an unrigged model | [Adapt the build to your own topology](docs/porting.md) |
-| A VRM ready to stream | [Set up Warudo, VSeeFace or VCam Camera](docs/apps.md) |
-| A coding assistant and your own assets | [Use the staged prompts and issue template](docs/ai-workflow.md) |
-| An interest in how the original build works | [Read the v12–v18 case study](docs/build.md) and [source map](reference/README.md) |
+| A picture or character idea | [Make a 3D starting model with Meshy or another tool](docs/master-guide.md#where-meshy-fits) |
+| A GLB that walks but cannot talk | [Check the body rig and face separately](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) |
+| A mesh with no working rig | [Fit a humanoid and test the first export](docs/master-guide.md#4-establish-the-first-working-export) |
+| A VRM that looks wrong or tracks badly | [Test the eyes, mouth, clothing and physics](docs/motion.md) |
+| A good-looking model and an older avatar that moves better | [Decide what to keep from each](docs/porting.md) |
+| A previous chat that lost track of the changes | [Give the next assistant the last good version and test results](docs/master-guide.md#9-carry-the-result-into-the-next-chat) |
 
-## Which ZIP should I make?
+## Give this to your AI
 
-| Edition | Contents | How to use it |
-| --- | --- | --- |
-| **VCam** | One base VRM, one GLB per custom accessory and a short guide | Extract first. Import the base through Avatar. With Pro, use **Accessories → Add → Files** once per GLB. [Setup and fit](docs/vcam.md). |
-| **Embedded** | One VRM with the set already fitted and weighted | Wear it immediately. Use mesh visibility or binary expressions in a compatible host. [Windows controls](docs/apps.md). |
+Paste this into ChatGPT, Claude or another assistant. Fill in the brackets and attach your model privately if the assistant can work with files. For a detailed version, use the [full prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point). If your assistant cannot open links, paste the relevant section into the chat.
 
-A VRM hide switch controls geometry inside an avatar. VCam creates custom accessory entries through its own import flow. Adding loose copies on top of the embedded set can hide the effect of the switches.
+```text
+Help me build my own 3D VTuber using this guide
+https://github.com/billyke2000s/Ai-vtube-model-tools-/blob/main/docs/master-guide.md
 
-## Try your file in five minutes
+My target is [app and device]. I have [files]. Keep [details I like].
+First fix [one problem and when it happens].
 
-Download the repository with **Code → Download ZIP** and extract it. Open a terminal in the folder containing this README. Keep your models in a separate, private directory. The examples below use a sibling folder called `avatars`. Replace the sample paths with your own.
-
-### Inspect a model
-
-Python 3.10 or later is enough for the [file tools](tools/vrm_tools.py). On Windows, substitute `py -3` for `python` if needed.
-
-```sh
-python tools/vrm_tools.py inspect "../avatars/my-model.vrm"
-python tools/vrm_tools.py inspect "../avatars/my-model.vrm" --json > ../avatars/report.json
+Inspect my files before editing. Tell me what is already rigged, what
+drives the eyes and mouth, and what is missing. Use my own measurements.
+Work on a copy. Show a matched before and after, reopen the export and
+tell me which tests ran and which still need my device.
 ```
 
-Read the format first, then the mesh names, joint names, target names, expression bindings and spring groups. The JSON report may contain your own identifiers. Keep it local until you have checked it.
+A screenshot can show the symptom. An assistant with access to the model can inspect the cause. The optional viewer below creates a more specific prompt from your file, even if you only want to share text.
+
+## What Meshy contributed in the example
+
+We used an animated **Meshy-labelled GLB** as the visual starting point for Midnight Violet. It supplied the textured character, proportions and body rig. It had three movement clips and zero facial shape keys. An earlier VRM supplied useful humanoid and hand data. Later passes built moving eyelids, lips, teeth, expression controls, hair motion and jewellery.
+
+[Compare the source and result](docs/master-guide.md#where-meshy-fits) · [Read the build history](docs/build.md) · [Browse the case-specific scripts](reference/README.md)
+
+## Optional local tools
+
+Choose **Code → Download ZIP** on GitHub and extract it. Run the commands from the folder containing this README. Keep character files in a separate private folder. The examples use a sibling directory called `avatars`.
 
 ### Look at the moving model
 
-With Node.js and npm installed, run these two commands. The tested version was Node 24.
+With Node.js and npm installed, run the following commands. The tested version was Node 24.
 
 ```sh
 npm ci --prefix verify
 node verify/preview.mjs
 ```
 
-Open [the local viewer](http://127.0.0.1:4317/), choose **Open model**, and select an unpacked, self-contained VRM or GLB. Drag to orbit, zoom to the problem area and click it. Try the expression sliders, binary switches and **Mesh visibility** list. The viewer loads the file in your browser. Its server listens on the loopback address and serves a fixed list of viewer files. Press Ctrl+C in the terminal to stop it.
+1. Open [the local viewer](http://127.0.0.1:4317/) in a WebGL2 browser. Select **Open model** and choose a self-contained GLB or VRM.
+2. Drag to turn, zoom, and click the problem area. Try **Mesh visibility** or move an expression slider if available.
+3. Choose **AI brief**. Add the target app, the first problem and what should stay the same. Review it, then choose **Copy brief** or **Save .txt**.
+
+The viewer reads the model locally. It includes structural counts and an optional surface location in the brief. The filename, author and custom object names stay out of that text. You decide what to share. Stop the server with Ctrl+C.
+
+<details>
+<summary>See the inspector with a face selected</summary>
+
+![Avatar inspector showing the face, a clicked triangle and UV, expression switches and the AI brief button](docs/figures/inspector.jpg)
+
+</details>
+
+### Inspect a model
+
+Python 3.10 or later is enough for this route. On Windows you can use `py -3` in place of `python`. Replace the example paths with your own.
+
+```sh
+python tools/vrm_tools.py inspect "../avatars/model.glb"
+python tools/vrm_tools.py inspect "../avatars/avatar.vrm" --json > "../avatars/report.json"
+```
+
+The detailed report includes names and bindings. Check it before sharing. Use the [inventory guide](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) to interpret the results.
 
 ### Make a switch
 
-If the inspector shows a separate rigid mesh called `Hat`, create a JSON file using [this recipe](docs/switches.md#make-a-configuration). Pick a point **inside your model's head** in the hat's rest coordinates. Then run the following commands.
+For a VRM 0.x with a separate mesh named `Hat`, create [a configuration using your own measurements](docs/switches.md#make-a-configuration). Then run the following commands.
 
 ```sh
-python tools/vrm_tools.py switches "../avatars/my-model.vrm" "../avatars/switched.vrm" "../avatars/hat.json"
+python tools/vrm_tools.py switches "../avatars/avatar.vrm" "../avatars/switched.vrm" "../avatars/hat.json"
 node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
-python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/switched.zip"
+python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/Embedded.zip"
 ```
 
-Reopen `switched.vrm` in the viewer. Check `HideHat` and watch just the hat disappear. The ZIP contains the avatar at its root. You can give that one file to the host. Configurations stay on your editing machine.
+### Which ZIP should I make?
 
-### Build the VCam edition from the same switched file
+| Desired result | Package |
+| --- | --- |
+| A single fitted avatar with switchable parts | [Embedded](docs/switches.md) contains one VRM. Use a compatible app’s mesh or expression controls. |
+| Separate items in VCam Camera’s Android Accessories tab | [VCam](docs/vcam.md) contains a base VRM and one GLB per item. Extract the ZIP, select the base and import each GLB through **Accessories → Add → Files** with Pro. |
 
-```sh
-python tools/vcam_pack.py "../avatars/switched.vrm" "../avatars/VCam.zip" "../avatars/hat.json"
-```
-
-The example yields a base avatar with the hat removed and an independent `Hat.glb`. Include all desired items in the configuration. Review the [geometry requirements and installation checklist](docs/vcam.md) before exporting.
+For the second route run `python tools/vcam_pack.py "../avatars/switched.vrm" "../avatars/VCam.zip" "../avatars/hat.json"` after checking the [input requirements](docs/vcam.md#input-contract).
 
 ## What works on which files
 
-| Feature | Input | What it does |
-| --- | --- | --- |
-| `inspect` | Binary glTF 2, VRM 0.x or 1.x | Lists data, including bindings and geometry counts. No edits. |
-| Viewer | Self-contained GLB or VRM supported by the bundled loaders | Displays the surface, expressions and mesh switches. No camera capture or live face tracking. |
-| `switches` | VRM 0.x with separate, unanimated accessory meshes | Adds one binary hide expression per named mesh. |
-| `tune` | VRM 0.x with existing named targets or spring groups | Changes selected weights or spring parameters in a new file. |
-| `pack` | Self-contained VRM 0.x or 1.x | Creates a one-avatar ZIP and verifies its contents. |
-| `vcam_pack.py` | Switched VRM 0.x, one supported primitive per item | Removes the selected items from a copy of the avatar and exports a separate centred GLB per item. |
-| `verify/item.mjs` | Loose GLBs produced by this exporter | Checks structure, loading and centring for each item. |
-| `verify/check.mjs` | Embedded VRM with humanoid and expressions | Checks glTF data and runs the model in three-vrm. |
-| [Reference build](reference/) | The original private input layouts | Shows how one specific character was rebuilt. Port the landmarks, joints and selection rules before using those steps elsewhere. |
+- **GLB and VRM 0.x or 1.x** support inventory and local inspection. The viewer requires embedded assets. Its expression controls depend on the loaded VRM.
+- **VRM 0.x** supports [binding and spring adjustments](docs/motion.md), [embedded switches](docs/switches.md) and [separate VCam export](docs/vcam.md) on supported layouts. The single-VRM ZIP command also accepts VRM 1.x.
+- **New geometry and rigging** require a suitable editor or a file-capable assistant. The viewer helps diagnose problems. The scripts under `reference/` use one character’s measurements. [Adapt the method](docs/porting.md) before attempting another build.
 
-The public tools never need the original avatar. The reference build assumes a pre-existing donor rig. There is no automatic way in these scripts to infer a complete humanoid, hidden anatomy or facial topology from a flat screenshot.
+## More help
 
-## Regression results for Midnight Violet 18
+[Step-by-step AI prompts](docs/ai-workflow.md) · [Instructions for coding agents](AGENTS.md) · [Private worksheet](examples/landmarks.md) · [Windows and Android setup](docs/apps.md) · [Validation](docs/diagnostics.md#release-checks) · [Example results](docs/build.md#measured-results)
 
-| Check | Full | Mobile |
-| --- | ---: | ---: |
-| Embedded triangles | 90,787 | 45,559 |
-| VCam base triangles | 74,888 | 38,006 |
-| Clip / cuff / choker triangles | 1,901 / 2,548 / 11,450 | 1,007 / 1,344 / 5,202 |
-| Embedded meshes / VCam base meshes | 20 / 17 | 20 / 17 |
-| Embedded expressions / VCam base expressions | 71 / 68 | 71 / 68 |
-| Skin joints / runtime spring joints on both avatars | 94 / 43 | 94 / 43 |
-| Embedded combinations exercised | 8 of 8 | 8 of 8 |
-| Poses checked for fitted collar clearance | 7 | 7 |
-| glTF validator errors / warnings per VRM | 0 / 1 | 0 / 1 |
-| glTF validator errors / warnings per loose GLB | 0 / 0 | 0 / 0 |
-
-The single VRM warning concerns the legacy `VRM` extension name. Each base matched the corresponding embedded avatar with all three items hidden from four angles. The collar test checks closure, shape and clearance while the head moves. The loose GLBs matched the respective fitted surfaces in the rest pose. Android placement and tracking are separate on-device checks. [Procedure, results and limits](docs/diagnostics.md#release-checks).
-
-The public tree contains source, examples and documentation. The two private inputs, generated avatars, textures, personal screenshots, recordings and account information stay outside the repo. Use assets you have permission to adapt and preserve their attribution and usage settings.
-
-### Run the portable tests
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-These use generated data, so anyone can test the editor without downloading a character. See [the reference build](reference/README.md) for the separate native toolchain and motion render.
+Run `python -m unittest discover -s tests -v` and `node --test verify/brief.test.mjs` to test the portable tools without downloading a character. The public examples include static renders and a viewer screenshot. The model files, original texture maps and personal camera captures stay private.

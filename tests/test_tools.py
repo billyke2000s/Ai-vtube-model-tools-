@@ -45,6 +45,19 @@ class Tools(unittest.TestCase):
         self.g, self.buf = fixture()
         self.path.write_bytes(vrm.encode(self.g, self.buf))
 
+    def test_inventory_distinguishes_animations_morphs_and_skin(self):
+        self.g["nodes"][0]["skin"] = 0
+        self.g["skins"] = [{"joints": [1]}]
+        self.g["animations"] = [{"name": "Walk"}, {}]
+        self.g["images"] = [{"uri": "atlas.png"}]
+        report = vrm.info(self.g)
+        self.assertEqual(report["skinnedMeshNodes"], [0])
+        self.assertEqual(report["animationClips"], ["Walk", None])
+        self.assertEqual(report["externalOrDataUris"], 1)
+        self.assertEqual(report["primitivesWithMorphs"], 0)
+        self.g["meshes"][1]["primitives"][0]["targets"] = [{"POSITION": 0}, {"POSITION": 0}]
+        self.assertEqual(vrm.info(self.g)["primitivesWithMorphs"], 1)
+
     def test_round_trip_and_pack(self):
         raw = vrm.switches(*vrm.load(self.path), [switch(), switch("Pendant", "HidePendant")])
         out = self.path.with_name("out.vrm")

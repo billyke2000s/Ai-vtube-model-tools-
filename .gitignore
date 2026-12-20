@@ -36,3 +36,12 @@ __pycache__/
 node_modules/
 .venv/
 .DS_Store
+
+# Exact public reference images, only in the documentation folder.
+!/docs/figures/collar.webp
+!/docs/figures/hair.webp
+!/docs/figures/inspector.jpg
+!/docs/figures/jaw.webp
+!/docs/figures/portrait.webp
+!/docs/figures/source.webp
+!/docs/figures/switches.webp

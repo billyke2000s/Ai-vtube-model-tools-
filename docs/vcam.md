@@ -23,6 +23,10 @@ VCam documents [custom imports and placement](https://docs.vcamapp.com/en/vcamca
 
 ### Position guide for Midnight Violet 18
 
+![Reference showing the original studs and cross, then the new clip and ear cuff, then the complete set](figures/switches.webp)
+
+*Placement reference from the fitted model. The left view shows which pieces remain on the base. Use the middle and right views to judge alignment in the app.*
+
 | File | Where to place it when facing her | Full size in mm, width × height × depth |
 | --- | --- | --- |
 | `Crescent_Star_Clip.glb` | Swept fringe above the eyebrow on the viewer’s left. Keep the bright face of the crescent outside the hair. | 35.1 × 46.7 × 30.8 |
@@ -30,6 +34,10 @@ VCam documents [custom imports and placement](https://docs.vcamapp.com/en/vcamca
 | `Violet_Velvet_Choker.glb` | Large violet stone below the chin and small clasp at the back. Check that the silver edges sit outside the neck on both sides. | 90.9 × 30.4 × 113.7 |
 
 These measurements describe the geometry. VCam’s sliders have their own units. A mirrored preview reverses the apparent sides. Use the exposed ear as your landmark. Mobile measurements are in its own `START_HERE.txt`.
+
+![Comparison of original low collar, revised fitted shape and an unobstructed view of the rear clasp](figures/collar.webp)
+
+*Aim for the middle view. The small clasp in the last view belongs at the back of the neck.*
 
 A loose GLB is a rigid object. Its size and pivot are stored in the file. VCam controls where it follows the avatar. The guide does not specify a neck attachment for every app version. If the band follows the chin or cuts through the throat when you nod, try another available **Type** and refit it. If no setting follows closely enough, the **Embedded** edition carries the original weighted collar. Clear active loose accessories before switching to that avatar.
 

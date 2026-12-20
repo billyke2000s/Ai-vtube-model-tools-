@@ -147,6 +147,12 @@ def info(g):
     )
     return {
         "format": version,
+        "animationClips": [clip.get("name") for clip in g.get("animations", [])],
+        "skinnedMeshNodes": [
+            j for j, node in enumerate(g.get("nodes", [])) if "skin" in node and "mesh" in node
+        ],
+        "primitivesWithMorphs": sum(p["morphs"] > 0 for m in meshes for p in m["primitives"]),
+        "externalOrDataUris": sum("uri" in v for v in [*g.get("buffers", []), *g.get("images", [])]),
         "meshes": meshes,
         "images": len(g.get("images", [])),
         "materials": [m.get("name") for m in g.get("materials", [])],
@@ -402,6 +408,16 @@ def main():
             report["images"],
             "| spring groups",
             len(report["springs"]),
+        )
+        print(
+            "Skinned mesh nodes",
+            len(report["skinnedMeshNodes"]),
+            "| animation clips",
+            len(report["animationClips"]),
+            "| primitives with morphs",
+            report["primitivesWithMorphs"],
+            "| buffer/image URIs",
+            report["externalOrDataUris"],
         )
         for m in report["meshes"]:
             tri = sum(p["triangles"] or 0 for p in m["primitives"])

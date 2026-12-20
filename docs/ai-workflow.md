@@ -2,11 +2,21 @@
 
 [Overview](../README.md) · [Blank worksheet](../examples/landmarks.md) · [Troubleshooting](diagnostics.md)
 
-The useful unit of work was one reproducible defect, one controlled change and one test that could fail. These prompts are reusable instructions for another project. They describe the engineering process and do not require a private chat transcript.
+For a fresh chat, begin with the [starter prompt](master-guide.md#1-give-your-assistant-a-useful-starting-point). Use the prompts below one at a time for the stage you are working on. You can paste them into ChatGPT, Claude or another assistant. If the assistant has no editor access, ask for concrete steps and expected results in your own software.
+
+If a chat has become confused, attach the best working revision, the failed view and the [short handover](master-guide.md#9-carry-the-result-into-the-next-chat). Name the one improvement that matters next. Include a protected view so a correction to the profile cannot silently change the front.
 
 ## Prepare the handoff
 
 Keep an immutable source, the last working export and a revision folder. Run [the inventory](../README.md#inspect-a-model). If you are sharing material with a service, choose only the assets and metadata that you have permission to provide. A cropped screenshot of a glitch, its angle and the relevant mesh names can sometimes be enough.
+
+### Example of a useful repair request
+
+> Turning the head about 30° shows a skin-coloured triangle between the inner hair edge and the lips. The front view already looks right. Reproduce the side view and identify which surface draws the triangle before painting anything. Check the same angle after the repair and show that the cheek colour stayed intact.
+
+![The same view before and after resolving the skin patch at the hair edge](figures/hair.webp)
+
+This [worked repair](diagnostics.md#worked-example-with-a-skin-coloured-lock-of-hair) is a pattern for reporting an issue. Substitute your own symptom, camera angle and feature to preserve.
 
 ### Pass 1 · Inventory
 

@@ -6,6 +6,10 @@
 
 There are two ways to take off a hat in the embedded version. A host can stop drawing its mesh. Alternatively, a VRM expression can hide the geometry. This workflow supports both paths in one avatar. The host decides which controls it exposes.
 
+![All three optional accessories off, the clip and cuff only, and all three on](figures/switches.webp)
+
+*Example of three states in the embedded file. The existing dangling cross moves independently and stays visible when the ear cuff is hidden.*
+
 ## First check the geometry
 
 1. Open the original file in the [local viewer](../README.md#look-at-the-moving-model). Expand **Mesh visibility** and hide the item. Check the hair, ear, neck and body from the back and underneath.

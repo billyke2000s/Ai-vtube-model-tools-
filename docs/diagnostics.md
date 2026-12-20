@@ -4,6 +4,8 @@
 
 ## Pick a triangle
 
+![Local inspector showing the selected triangle, rest position and texture pixel beside the avatar](figures/inspector.jpg)
+
 Run `npm ci --prefix verify` once, then `node verify/preview.mjs`. Open [the local viewer](http://127.0.0.1:4317/). Choose a single embedded VRM or GLB. The viewer needs WebGL2. Turn the model, zoom in and click the suspicious surface. Right-drag to pan with a mouse.
 
 | Readout | Meaning |
@@ -14,9 +16,15 @@ Run `npm ci --prefix verify` once, then `node verify/preview.mjs`. Open [the loc
 | UV0 | Raw interpolated first UV set. It can differ from the texture transform. |
 | Base pixel | Estimated base texture pixel where a supported UV0 map is present. The displayed dimensions are the loaded image dimensions. |
 
+After a click, select **AI brief** to copy the model counts and numeric surface readout into a new request. Record the camera angle and active expressions separately. The brief excludes the filename, author, mesh names, model data and textures. You can edit the text before sharing.
+
 Pick two nearby points and one on the neighbouring good surface. Turn off the suspect object under **Mesh visibility** and look behind it. The picker intersects geometry. Transparent cards, outlines or an extra shell may catch the ray before the surface you intended. Hide that mesh and repeat. This is a geometric probe, not a GPU readback. Filtering, texture compression, shader lighting and mipmaps can change the final displayed colour.
 
 ## Worked example with a skin-coloured lock of hair
+
+![Skin-coloured sliver beside the mouth on the left and the same view after the repair on the right](figures/hair.webp)
+
+*The 32° view before and after. Check the dark lock just left of the lips and the unchanged cheek beside it.*
 
 A patch appeared on the inner hair beside the lips on screen left. It was hard to see in a frontal view. The same colour on the cheek would be correct, so a global colour replacement would damage the face.
 

@@ -14,7 +14,11 @@ The host measures the face or audio. It maps that measurement to an expression. 
 
 ## Measured jaw response
 
-The figures below are **signed vertical centre-lip separation in millimetres** in the v17 full model at rest, measured from the two matching lip vertices. A negative value denotes overlap. These are mesh measurements, not measurements of a user's face or latency.
+![Lips responding to direct jaw inputs of 0%, 10%, 50% and 100%](figures/jaw.webp)
+
+*The finished example with direct inputs of 0%, 10%, 50% and 100%. Compare the first two frames to see the response to quiet speech.*
+
+The figures below are **signed vertical centre-lip separation in millimetres** in the reference avatar, measured from two matching lip vertices. The v17 measurements were reproduced on both v18 exports. A negative value denotes overlap. This test measures the geometry. Camera response and latency require a separate live test.
 
 | Input | 0% | 10% | 25% | 50% | 75% | 100% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

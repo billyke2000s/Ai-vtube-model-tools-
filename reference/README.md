@@ -102,6 +102,12 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames
 
 The simulation writes `anim18.json` with 420 samples of bone matrices and target influences. The first Python run creates a contact sheet. The second uses four workers, supersampling and FFmpeg to produce a silent 1080 × 1350 H.264 movie. The avatar removes and restores the three embedded items. From 8.9 to 14.9 seconds the camera orbits the isolated choker, then returns to the moving avatar. Expect 600 frames at 30 fps, 20 seconds total. This render demonstrates the fitted edition and its switches. VCam's own interface and attachment tracking require a device test.
 
+## Reproduce the still images
+
+After the reference replay, run `cd reference` from the repository root, then `python figures.py`. [figures.py](figures.py) sends the original geometry and saved VRMs through the case renderer. It writes six WebP comparisons under `reference/figures/`. The source and finished character share camera settings. The three wardrobe panels use direct switches. The jaw sequence uses direct morph inputs. The final choker view draws just the accessory mesh to reveal its hidden back.
+
+The seventh illustration is a screenshot of the [optional inspector](../README.md#look-at-the-moving-model) with the v18 example selected. The figures are visual references. The public repository contains no downloadable avatar or original texture maps.
+
 ## Reproducibility limits
 
 A clean replay succeeded on the original inputs, including both mesh densities, both archive formats and posed image comparisons. Rebuilding UV charts from scratch can change the packing and the number of duplicated vertices, especially compared with cached charts from an earlier development pass. Expect different compressed bytes. Check semantic counts, landmarks, seam continuity and rendered crops instead of assuming byte-identical output. See [the validation matrix](../docs/diagnostics.md#release-checks).

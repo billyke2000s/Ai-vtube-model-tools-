@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Violet · Avatar inspector</title>
+  <title>AI VTuber · Avatar inspector</title>
   <style>
     * {
       box-sizing: border-box;
@@ -216,6 +216,52 @@
       font-size: 12px;
       padding: 5px 9px;
     }
+    #briefOpen {
+      color: #d8baff;
+      padding: 6px 10px;
+    }
+    dialog {
+      background: #1c1925;
+      color: inherit;
+      border: 1px solid #50425e;
+      border-radius: 16px;
+      padding: 22px;
+      width: min(610px, 93vw);
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #070511b8;
+    }
+    dialog h2 {
+      font-size: 19px;
+    }
+    #briefText {
+      display: block;
+      resize: vertical;
+      width: 100%;
+      height: min(47dvh, 420px);
+      min-height: 115px;
+      padding: 14px;
+      color: #f3e8ff;
+      background: #13111a;
+      border: 1px solid #524465;
+      border-radius: 9px;
+      margin: 14px 0;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+    }
+    #briefCopy {
+      background: #dabdff;
+      color: #261c37;
+    }
+    #briefNote {
+      min-height: 1.5em;
+      color: #ddcaff;
+    }
+    #briefClose {
+      font-weight: 500;
+    }
     @media (max-width: 740px) {
       main {
         grid-template-columns: 1fr;
@@ -249,7 +295,7 @@
     }
   </style>
   <header>
-    <h1><span>☾ Violet</span> Avatar inspector</h1>
+    <h1><span>AI VTuber</span> Avatar inspector</h1>
     <small>Local preview</small><button id="open">Open model</button
     ><input type="file" id="file" accept=".vrm,.glb" hidden />
   </header>
@@ -264,7 +310,10 @@
     </article>
     <aside>
       <div class="part">
-        <section><h2>Model</h2></section>
+        <section>
+          <h2>Model</h2>
+          <button id="briefOpen" disabled>AI brief</button>
+        </section>
         <p id="stats">Choose a self-contained avatar with embedded textures.</p>
       </div>
       <div class="part">
@@ -287,6 +336,19 @@
       <div id="controls"></div>
     </aside>
   </main>
+  <dialog id="briefPanel" aria-labelledby="briefTitle">
+    <section>
+      <h2 id="briefTitle">Your AI brief</h2>
+      <button id="briefClose">Close</button>
+    </section>
+    <p>
+      Fill in the three lines and review the text before sharing. Copying or saving includes only this text.
+      Your model stays here.
+    </p>
+    <textarea id="briefText" spellcheck="false" aria-label="Editable request for your assistant"></textarea>
+    <section><button id="briefSave">Save .txt</button><button id="briefCopy">Copy brief</button></section>
+    <p id="briefNote" role="status"></p>
+  </dialog>
   <script type="importmap">
     { "imports": { "three": "/three.module.js" } }
   </script>

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Reference stages](build.md) · [Source map](../reference/README.md)
 
-The first decision is what you can keep. A bad jaw does not require a new skeleton. A flat painted smile needs more than a new expression name.
+For a new chat, start with the [master guide](master-guide.md). For rigging and geometry work, the first decision is what you can keep. A bad jaw does not require a new skeleton. A flat painted smile needs more than a new expression name.
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ Run `inspect --json` separately on the source and the working avatar. A skinned 
 | Starting point | Minimal useful path |
 | --- | --- |
 | Working VRM 0.x with separate jewellery | [Switch editor](switches.md). Skip remeshing. |
-| Working VRM 0.x with weak speech | Measure the lip gap at five inputs, then try [binding changes](motion.md). |
+| Working VRM 0.x with weak speech | Measure the lip gap at six inputs, then try [binding changes](motion.md). |
 | Working VRM 1.x | Inspect it and edit in a VRM 1-aware tool. Keep the original format unless your host needs a separate 0.x export. |
 | Rigged GLB | Map the skeleton, correct rest pose, author missing face targets and export VRM. |
 | Unrigged mesh | Build or fit a humanoid first. Paint weights and validate neutral deformation before attempting expressions. |

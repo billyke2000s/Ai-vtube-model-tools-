@@ -1,3 +1,4 @@
+import { makeBrief } from './brief.mjs'
 import * as THREE from 'three'
 import { GLTFLoader } from './loaders/GLTFLoader.js'
 import { OrbitControls } from './controls/OrbitControls.js'
@@ -49,6 +50,35 @@ function fit(face) {
 el('body').onclick = () => fit(false)
 el('head').onclick = () => fit(true)
 el('open').onclick = () => el('file').click()
+let selectedSurface = null
+let loadedDoc
+const briefPanel = el('briefPanel'),
+  briefText = el('briefText')
+el('briefOpen').onclick = () => {
+  briefText.value = makeBrief(loadedDoc, selectedSurface)
+  el('briefNote').textContent = 'Closing discards edits. Save a copy to keep them.'
+  briefPanel.showModal()
+  briefText.setSelectionRange(0, 0)
+  briefText.scrollTop = 0
+}
+el('briefClose').onclick = () => briefPanel.close()
+el('briefCopy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(briefText.value)
+    el('briefNote').textContent = 'Copied. Paste into your assistant when ready.'
+  } catch {
+    briefText.focus()
+    briefText.select()
+    el('briefNote').textContent = 'Text selected. Use your device’s Copy command.'
+  }
+}
+el('briefSave').onclick = () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([briefText.value], { type: 'text/plain;charset=utf-8' }))
+  link.download = 'avatar-brief.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+}
 function configure() {
   el('switches').replaceChildren()
   el('controls').replaceChildren()
@@ -124,6 +154,9 @@ el('query').oninput = () => {
 }
 async function openFile(file) {
   el('open').disabled = true
+  el('briefOpen').disabled = true
+  selectedSurface = null
+  loadedDoc = undefined
   el('message').hidden = false
   el('message').textContent = 'Opening model…'
   try {
@@ -156,6 +189,8 @@ async function openFile(file) {
     rig?.update(0)
     model.updateMatrixWorld(true)
     configure()
+    loadedDoc = json
+    el('briefOpen').disabled = false
     const hasHead = !!rig?.humanoid?.getRawBoneNode('head')
     el('body').disabled = false
     el('head').disabled = !hasHead
@@ -196,6 +231,7 @@ canvas.addEventListener('pointerup', (e) => {
   )
   const hit = ray.intersectObject(model, true).find((h) => h.object.isMesh && h.object.visible)
   if (!hit) {
+    selectedSurface = null
     el('point').textContent = 'No surface at that point.'
     return
   }
@@ -257,6 +293,8 @@ canvas.addEventListener('pointerup', (e) => {
         ')',
     )
   }
+  // Skip the user-supplied mesh name. Only include the numeric probe details.
+  selectedSurface = parts.slice(1).join('\n')
   el('point').textContent = parts.join('\n')
 })
 let last = performance.now()
