@@ -2,8 +2,9 @@ from viz import *
 from violet13 import smooth
 import subprocess, sys, multiprocessing as mp
 
-m = Model(read("Midnight_Violet_v17.vrm"))
-frames = json.load(open("anim17.json"))
+rev = "18" if "v18" in sys.argv else "17"
+m = Model(read(f"Midnight_Violet_v{rev}.vrm"))
+frames = json.load(open(f"anim{rev}.json"))
 g, d, a = m.X
 shape = {
     i: np.stack([a(b["POSITION"]) for b in mesh["primitives"][0]["targets"]])
@@ -27,6 +28,25 @@ def pose(j):
 
 
 def shot(j, w=1080, h=1350, ss=2):
+    if rev == "18" and 267 <= j < 447:
+        # A full turn with the hair and body hidden. Render the exported mesh itself.
+        t = (j - 267) / 179
+        m.pose()
+        o = m.render(
+            w=w * ss,
+            h=h * ss,
+            span=0.151,
+            center=(-0.005, 1.427, -0.043),
+            angle=360 * (t - np.sin(2 * np.pi * t) * 0.42 / (2 * np.pi)),
+            el=10 + 26 * np.sin(np.pi * t) ** 2,
+            raw=True,
+            ids=[19],
+        )
+        p = np.empty((h, w, 3), "B")
+        lib.studio(w, h, ss, P(o), P(p))
+        return p
+    if rev == "18" and j >= 447:
+        j -= 180
     pose(j)
     t = j / 30
     r = lambda a, b: smooth((t - a) / (b - a))
@@ -42,6 +62,12 @@ def shot(j, w=1080, h=1350, ss=2):
         + np.array([0.151, -0.089, -0.01]) * wide
         + np.array([-0.032, -0.027, 0.058]) * close
     )
+    if rev == "18":
+        collar = r(1.42, 2.63) - r(3.22, 4.24) + r(4.58, 5.4) - r(6.02, 6.95)
+        s -= 0.129 * collar
+        cc += np.array([0.006, -0.094, -0.01]) * collar
+        el -= 6 * collar
+        angle += 5 * collar
     o = m.render(w=w * ss, h=h * ss, span=s, center=cc, angle=angle, el=el, raw=True)
     p = np.empty((h, w, 3), "B")
     lib.studio(w, h, ss, P(o), P(p))
@@ -49,16 +75,16 @@ def shot(j, w=1080, h=1350, ss=2):
 
 
 if __name__ == "__main__":
-    if not sys.argv[1:]:
+    if "final" not in sys.argv:
         sheet(
-            "poses17.png",
+            f"poses{rev}.png",
             [
                 [shot(i, 276, 345, 1) for i in r]
                 for r in [
                     [0, 36, 67, 102],
                     [115, 127, 136, 148],
                     [164, 200, 226, 247],
-                    [270, 330, 360, 410],
+                    [270, 318, 356, 406] if rev == "18" else [270, 330, 360, 410],
                 ]
             ],
         )
@@ -95,11 +121,11 @@ if __name__ == "__main__":
                     "yuv420p",
                     "-movflags",
                     "+faststart",
-                    "Midnight_Violet_v17_Motion.mp4",
+                    f"Midnight_Violet_v{rev}_Motion.mp4",
                 ],
                 stdin=subprocess.PIPE,
             )
-            for j, im in enumerate(pool.imap(shot, range(420))):
+            for j, im in enumerate(pool.imap(shot, range(600 if rev == "18" else 420))):
                 p.stdin.write(im.tobytes())
                 if j % 30 == 0:
                     print(j, flush=True)

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Build notes](../docs/build.md) · [Port this to another model](../docs/porting.md)
 
-This directory preserves the actual offline reconstruction and the sequence of edits from the v11 rig through v17. It is intended for developers studying individual algorithms. The two inputs are private and absent from Git. The portable tools, browser viewer and unit tests run without either file.
+This directory preserves the actual offline reconstruction and the sequence of edits from the v11 rig through v18. It is intended for developers studying individual algorithms. The two inputs are private and absent from Git. The portable tools, browser viewer and unit tests run without either file.
 
 The native routines assume the recorded layouts. They use fixed millimetre landmarks, selected connected components, specific joint tables, a packed array reader and direct pointers into contiguous arrays. [layout.py](layout.py) checks the expected input counts, texture dimensions and key slots. These checks catch a wrong profile. They are not a general parser for untrusted models. Use a fresh, trusted copy of the code, run with assertions enabled, and use the [porting worksheet](../examples/landmarks.md) to build another profile.
 
@@ -39,12 +39,30 @@ Run from the repository root. The replay changes into this directory. It builds 
 
 ```sh
 bash reference/replay.sh
-node verify/check.mjs reference/Midnight_Violet_v17.vrm examples/silver.json
-node verify/check.mjs reference/Midnight_Violet_v17_Mobile.vrm examples/silver.json
-(cd reference && python measure.py && python measure.py Midnight_Violet_v17_Mobile.vrm)
+node verify/check.mjs reference/Midnight_Violet_v18.vrm examples/silver.json
+node verify/check.mjs reference/Midnight_Violet_v18_Mobile.vrm examples/silver.json
+(cd reference && python measure.py Midnight_Violet_v18.vrm && python measure.py Midnight_Violet_v18_Mobile.vrm)
 ```
 
-The final files are `Midnight_Violet_v17.vrm` and `Midnight_Violet_v17_Mobile.vrm` with one matching ZIP each, all under `reference/`. Each alternative contains the same three built-in accessories. Earlier VRMs and the plain base are local checkpoints. Do not include them in a distribution.
+The build writes four release archives under `reference/`. Treat all v12–v17 outputs as checkpoints.
+
+| Full | Mobile | Contents |
+| --- | --- | --- |
+| `Midnight_Violet_v18_Embedded.zip` | `Midnight_Violet_v18_Mobile_Embedded.zip` | One self-contained VRM with three binary switches |
+| `Midnight_Violet_v18_VCam.zip` | `Midnight_Violet_v18_Mobile_VCam.zip` | One base VRM, three independent GLBs and `START_HERE.txt` |
+
+The v18 stage rebuilds the band on each density, packs both editions, runs the earlier pose suite with `python quality17.py 18` and adds `python quality18.py`. The latter opens the saved ZIPs, checks actual shell connections and radial samples, compares all earlier data that should be retained and reassembles each GLB numerically. To rerun the app-independent loaders on the separated items, extract into fresh folders from the root of the repository.
+
+```sh
+for suffix in '' _Mobile; do
+  dir="out/check-vcam$suffix"
+  python -m zipfile -e "reference/Midnight_Violet_v18${suffix}_VCam.zip" "$dir"
+  node verify/check.mjs "$dir"/*.vrm
+  node verify/item.mjs "$dir"/*.glb
+done
+```
+
+See [the Android guide](../docs/vcam.md) for the distinct device checks. The v16 base lacks the later hair fix. Only pair the loose jewellery with the matching v18 base.
 
 ## Source map
 
@@ -62,6 +80,8 @@ The final files are `Midnight_Violet_v17.vrm` and `Midnight_Violet_v17_Mobile.vr
 | v16 ear | Local spline and polished studs, metal and fabric swatches | [violet16.py](violet16.py), [sculpt16.py](sculpt16.py), [surface16.cpp](surface16.cpp) |
 | v16 jewellery | Ring samples, choker, cuff and crescent geometry | [surveyfashion.py](surveyfashion.py), [collar16.py](collar16.py), [fit16.py](fit16.py), [ribbon16.py](ribbon16.py), [jeweller.py](jeweller.py), [gothic16.py](gothic16.py) |
 | v17 | 3D hair mask, atlas gutters, switch insertion and ZIP | [violet17.py](violet17.py), [hair17.cpp](hair17.cpp), [vrm_tools.py](../tools/vrm_tools.py), [silver.json](../examples/silver.json) |
+| v18 | Smooth collar, embedded edition and separate Android items | [band18.py](band18.py), [violet18.py](violet18.py), [vcam_pack.py](../tools/vcam_pack.py) |
+| Package and fit tests | Topology, pose samples, retained data, loose item geometry and independent loading | [quality18.py](quality18.py), [item.mjs](../verify/item.mjs), [test_vcam_pack.py](../tests/test_vcam_pack.py) |
 | Regression | Pose and edge checks, view grid, lip measurement and runtime checks | [quality17.py](quality17.py), [hair17.py](hair17.py), [measure.py](measure.py), [check.mjs](../verify/check.mjs) |
 
 [replay.sh](replay.sh) is the authoritative order. Some helper modules extend the revision class using local source files loaded by name. They depend on that revision's scope and should be run through the driver. Names such as `clean.npz`, `atlas0.npz`, `cloth_v13.png` and `slices16.npz` belong to a single build. Recreate them if geometry, weights, UVs or resolution change.
@@ -73,15 +93,15 @@ This optional sequence is synthetic motion driven through three-vrm. Use the ful
 ```sh
 cd reference
 export OPENBLAS_NUM_THREADS=1
-node ../verify/perform17.mjs Midnight_Violet_v17.vrm 60
-python show17.py
-python show17.py final
-ffmpeg -v error -xerror -i Midnight_Violet_v17_Motion.mp4 -f null -
-ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,duration Midnight_Violet_v17_Motion.mp4
+node ../verify/perform17.mjs Midnight_Violet_v18.vrm 60 v18
+python show17.py v18
+python show17.py v18 final
+ffmpeg -v error -xerror -i Midnight_Violet_v18_Motion.mp4 -f null -
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames,duration Midnight_Violet_v18_Motion.mp4
 ```
 
-The first command after setup writes `anim17.json` with 420 samples of bone matrices and target influences. The first Python run creates a contact sheet. The final run uses a four-process render pool, supersampling and FFmpeg to encode a silent 1080 × 1350 H.264 movie. The animation removes the clip, cuff and choker, turns toward the repaired side, restores the pieces and waves. Do not run a different sample rate with the fixed movie script unless it still produces 420 frames.
+The simulation writes `anim18.json` with 420 samples of bone matrices and target influences. The first Python run creates a contact sheet. The second uses four workers, supersampling and FFmpeg to produce a silent 1080 × 1350 H.264 movie. The avatar removes and restores the three embedded items. From 8.9 to 14.9 seconds the camera orbits the isolated choker, then returns to the moving avatar. Expect 600 frames at 30 fps, 20 seconds total. This render demonstrates the fitted edition and its switches. VCam's own interface and attachment tracking require a device test.
 
 ## Reproducibility limits
 
-A clean replay succeeded on the original inputs, including the two model checks and posed image comparisons. Rebuilding UV charts from scratch can change the packing and the number of duplicated vertices, especially compared with cached charts from an earlier development pass. Expect different compressed bytes. Check semantic counts, landmarks, seam continuity and rendered crops instead of assuming byte-identical output. See [the validation matrix](../docs/diagnostics.md#release-checks).
+A clean replay succeeded on the original inputs, including both mesh densities, both archive formats and posed image comparisons. Rebuilding UV charts from scratch can change the packing and the number of duplicated vertices, especially compared with cached charts from an earlier development pass. Expect different compressed bytes. Check semantic counts, landmarks, seam continuity and rendered crops instead of assuming byte-identical output. See [the validation matrix](../docs/diagnostics.md#release-checks).

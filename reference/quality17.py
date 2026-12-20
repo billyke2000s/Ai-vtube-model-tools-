@@ -1,5 +1,9 @@
 from viz import *
-import os, zipfile, itertools
+import sys
+
+revision = sys.argv[1] if sys.argv[1:] else "17"
+assert revision in {"17", "18"}
+versions = [revision, revision + "_Mobile"]
 
 
 def check(f, mob=False):
@@ -39,8 +43,7 @@ def check(f, mob=False):
         for k in [2, 4, 9, 10, 11, 12]:
             assert np.isfinite(m.D[k][0]).all()
         gap0 = np.abs(m.D[9][0][:76] - m.D[4][0][572:648]).max()
-        if "17" in f:
-            assert gap0 < 1e-6, (e["name"], gap0)
+        assert gap0 < 1e-6, (e["name"], gap0)
     x0 = m.pose(arms=65).D[0][0] * 1000
     for sign, s in [(1, "left"), (-1, "right")]:
         mask = (
@@ -71,36 +74,35 @@ def check(f, mob=False):
                 "arm movement median mm",
                 np.median(np.linalg.norm((raised - x0)[same], axis=1)).round(2),
             )
-    if "17" in f:
-        for key in [
-            "Joy",
-            "Fun",
-            "Smile",
-            "Grin",
-            "Smirk",
-            "Laugh",
-            "Sad",
-            "Pout",
-            "A",
-            "E",
-            "O",
-            "I",
-            "U",
-        ]:
-            assert len(gs[key]["binds"]) >= 2
-        for k in ["BustLeft", "BustRight"]:
-            h = m.M[0][-1]
-            mask = h["JOINTS_0"] == names.index(k)
-            w = h["WEIGHTS_0"][mask]
-            print(k, "influences", len(w), w.max().round(4))
-            assert len(w) > 100
-        print("motion weights and all expression checks passed")
+    for key in [
+        "Joy",
+        "Fun",
+        "Smile",
+        "Grin",
+        "Smirk",
+        "Laugh",
+        "Sad",
+        "Pout",
+        "A",
+        "E",
+        "O",
+        "I",
+        "U",
+    ]:
+        assert len(gs[key]["binds"]) >= 2
+    for k in ["BustLeft", "BustRight"]:
+        h = m.M[0][-1]
+        mask = h["JOINTS_0"] == names.index(k)
+        w = h["WEIGHTS_0"][mask]
+        print(k, "influences", len(w), w.max().round(4))
+        assert len(w) > 100
+    print("motion weights and all expression checks passed")
     return m
 
 
-for version in ["17", "17_Mobile"]:
+for version in versions:
     m = check("Midnight_Violet_v" + version + ".vrm")
-    if version == "17_Mobile":
+    if version.endswith("_Mobile"):
 
         def render(e, arm=False):
             t = {"leftUpperArm": [0, 0, -20], "leftShoulder": [0, 0, -14], "rightUpperArm": [0, 0, -66]}
@@ -108,10 +110,10 @@ for version in ["17", "17_Mobile"]:
                 330, 450, span=0.51, center=(-0.008, 1.378, 0), ss=2
             )
 
-        sheet("mobqa17.png", [[render("Smile"), render("Joy", True), render("Laugh")]])
+        sheet(f"mobqa{revision}.png", [[render("Smile"), render("Joy", True), render("Laugh")]])
 from anatomy import bundle
 
-for tag in ["17", "17_Mobile"]:
+for tag in versions:
     m = Model(read("Midnight_Violet_v" + tag + ".vrm"))
     x, t, W, j, r, J, body, mid = bundle(m)
     q = (x[:, 1] > 1348) & (x[:, 1] < 1455) & (abs(x[:, 0] + 6) < 83) & body
@@ -142,7 +144,7 @@ for tag in ["17", "17_Mobile"]:
     print(tag, "passed")
 # Compare the fully activated morphs against removal of the corresponding
 # meshes. The result must be identical from multiple oblique angles.
-for tag in ["17", "17_Mobile"]:
+for tag in versions:
     m = Model(read("Midnight_Violet_v" + tag + ".vrm"))
     ids = {"HideClip": 17, "HideCuff": 18, "HideChoker": 19}
     for combination in range(8):

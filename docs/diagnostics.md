@@ -78,8 +78,25 @@ The Node check uses a texture stub. It can exercise the skeleton, spring simulat
 | Accessories | Render eight combinations at four camera angles each. Hidden parts must contribute no visible samples. Compare colour and depth with the selected meshes excluded. |
 | Hair | Check the previously failing inner edge at 18°, 32° and 47° on both texture sizes |
 
-[measure.py](../reference/measure.py) prints the signed lip response and checks monotonic opening and the open-jaw seal. The [motion exercise](../verify/perform17.mjs) drives a 60 Hz simulation, with a two-second warm-up and 14 seconds of recorded movement. The accompanying [renderer](../reference/show17.py) produces 420 frames at 30 fps. The motion is scripted. It does not measure real webcam accuracy.
+[measure.py](../reference/measure.py) prints the signed lip response and checks monotonic opening and the open-jaw seal. The [motion exercise](../verify/perform17.mjs) drives a 60 Hz simulation, with a two-second warm-up and 14 seconds of recorded movement. The accompanying [renderer](../reference/show17.py) produces 420 frames at 30 fps in v17 mode. The v18 preview adds a 180-frame inspection of the band. The motion is scripted. It does not measure real webcam accuracy.
+
+### Choker and package checks
+
+[quality18.py](../reference/quality18.py) reads both exported VRMs and both ZIP formats for each density. It verifies the earlier expressions, rig, images and unchanged geometry against v17. Its indices, thresholds and body selection belong to this avatar. Adapt those before using the geometric tests on a different model.
+
+| Check | Failure it catches |
+| --- | --- |
+| Isolate the velvet shell. Check edge incidence, winding, section neighbours and both wrap seams. | A gap at the back, open rim or inverted panel hiding behind the clasp |
+| Check the full azimuth spacing, less than 8 mm centreline rise, less than 0.65 mm between neighbours and less than 0.10 mm second difference. | A closed band with steep shelves or pointed sides like the old design |
+| Sample three outer rows, each vertex and each circumferential edge midpoint. Compare radial distance with the first neck hit in seven poses. Require 0.25–5.5 mm. | Skin breaking through the visible band, a missing neck ray or excessive stand-off at the sampled locations |
+| Compare the single embedded ZIP member with the source VRM byte for byte. Inspect the separate base and GLBs inside the other ZIP. | Mixing editions, duplicate geometry, wrong member names or damaged archives |
+| Render the base versus the embedded model with all three objects excluded at 0°, 38°, −50° and 145°. Compare colour, depth and mesh IDs. | The original earring, hair or another surface disappearing with an item |
+| Undo the GLB centring and compare positions, normals, triangle order, UVs and texture with the master surface. | Mirroring, stale geometry, missing texture or an item shifted during export |
+
+The case samples 768 points per pose on Full and 480 on Mobile. The range measures distance to the **outer** fabric surface. It includes the fabric thickness. Sampling cannot rule out every collision between samples or under more extreme motion. Check the silhouette in the host as well.
+
+For a VCam release, follow the [on-device test](vcam.md#install-the-vcam-edition) on a newly selected base avatar. Record the number of new entries, all on/off combinations, whether the fitted positions survive reopening and the response to turning and nodding. Keep file validation, runtime expression tests and confirmed app behaviour as three distinct results.
 
 ### Before distributing a copy
 
-Check the archive contains exactly the intended avatar, extract it into a fresh folder, reopen it, test cold launch in the host, then close and reopen the scene. Compare the original file and the extracted file byte-for-byte. Keep the original and the last known good version. Inspect metadata, author fields, embedded thumbnails and usage settings before sharing anything externally.
+Check the archive against the [chosen edition](vcam.md#pick-the-edition-before-importing), extract it into a fresh folder, reopen it, test cold launch in the host, then close and reopen the scene. Compare the original file and the extracted file byte-for-byte. Keep the original and the last known good version. Inspect metadata, author fields, embedded thumbnails and usage settings before sharing anything externally.

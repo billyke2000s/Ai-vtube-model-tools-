@@ -223,4 +223,5 @@ for (let q of [pivots, errors, distances, ang, bounces]) {
     at,
   )
 }
-if (process.argv[4] != 'test') fs.writeFileSync('anim17.json', JSON.stringify(frames))
+if (process.argv[4] != 'test')
+  fs.writeFileSync(process.argv[4] === 'v18' ? 'anim18.json' : 'anim17.json', JSON.stringify(frames))

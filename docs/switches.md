@@ -2,7 +2,9 @@
 
 [Start here](../README.md) · [Application setup](apps.md) · [Testing](diagnostics.md)
 
-There are two ways to take off a hat. A host can stop drawing its mesh. Alternatively, a VRM expression can hide the geometry. This workflow supports both paths in one avatar. The host decides which controls it exposes.
+**Want items in VCam Camera’s Accessories tab?** Follow the [separate VCam packaging and import steps](vcam.md) after adding switches. This page covers the embedded version.
+
+There are two ways to take off a hat in the embedded version. A host can stop drawing its mesh. Alternatively, a VRM expression can hide the geometry. This workflow supports both paths in one avatar. The host decides which controls it exposes.
 
 ## First check the geometry
 
@@ -43,7 +45,7 @@ python tools/vrm_tools.py inspect "../avatars/hat-switch.vrm" --json > ../avatar
 python tools/vrm_tools.py pack "../avatars/hat-switch.vrm" "../avatars/hat-switch.zip"
 ```
 
-For three pieces, put three objects in the same array and run the command once. The [actual Silver Crescent configuration](../examples/silver.json) was used to create the v17 full and mobile files. Those landmarks belong to this avatar.
+For three pieces, put three objects in the same array and run the command once. The [actual Silver Crescent configuration](../examples/silver.json) was used to create the v17 and v18 full and mobile files. Those landmarks belong to this avatar.
 
 | Mesh in this build | Binary expression | What stays in place |
 | --- | --- | --- |
@@ -72,6 +74,6 @@ The expression collapses the piece at full weight. [glTF applies the morph befor
 - Keep the original input. Rerun from it with an updated configuration if a switch needs moving or renaming. Existing switch targets are deliberately protected from a second edit.
 - For a VRM 1.x project use the editor's native VRM 1.x expression workflow. VRM 1 uses different extension structures. Renaming fields or changing a filename extension cannot convert it.
 - For a shared facial mesh with shape keys, author separate visibility geometry in the DCC scene. Preserve the original vertex order for existing morphs. Rerun expression tests after re-export.
-- If the app only offers its own accessory catalogue, keep the default look or use an app exposing custom expressions. [Host behaviour varies](apps.md).
+- For an app with its own accessory catalogue, check its custom item import format. VCam Camera on Android supports [individual GLBs with Pro](vcam.md). [Host behaviour varies](apps.md).
 
 Further reading · [Blender Separate](https://docs.blender.org/manual/en/3.5/modeling/meshes/editing/mesh/separate.html) · [VRM export](https://vrm-addon-for-blender.info/en-us/ui/export_scene.vrm/).

@@ -28,13 +28,15 @@ Keep an immutable source, the last working export and a revision folder. Run [th
 
 > Compare a relaxed pose with an overhead wave. Locate unwanted arm influence on the torso and measure it before and after. Preserve useful sleeve deformation. Inspect each secondary branch for a parent, weighted mesh, tail and collider clearance. Keep attachment points fixed. Test a turn, sudden stop and return to rest. Record parameters, time step, peak displacement and any clipping. Never copy a spring group by guessed node index.
 
-### Pass 6 · One-file wardrobe
+### Pass 6 · Wardrobe controls and fit
+
+> Identify the exact host, tab and import path requested. Distinguish custom catalogue entries, VRM expressions and mesh visibility. For a fitted band, inspect the hidden back in a turntable view, measure height changes and check surface clearance with the head moving. Document the result separately from the closed-edge count.
 
 > Keep each accessory on a separately named mesh within the same avatar. Propose a safe mesh-local interior anchor for each and explain how you measured it. Preserve the ear, hair and underlying clothes. For VRM 0.x, generate a switches configuration for this file, add binary custom clips, and test all combinations against true mesh hiding at several angles. Identify which features the target app documents. Mark any host menu behaviour you could not test.
 
 ### Pass 7 · Release
 
-> Produce a full export and a mobile export only if both are useful. Put exactly one self-contained VRM at the root of each ZIP. Keep intermediate source and accessory files private. Reopen the saved bytes, validate glTF and VRM behaviour, rerun all established pose checks and compare untouched expressions, materials, textures and spring settings against the baseline. Summarise the changes and disclose warnings or untested devices. Preserve the previous working revision.
+> Produce a full export and a mobile export only if both are useful. For Embedded, pack just one VRM. For the VCam Accessories tab, make a separate ZIP with a base VRM free of the selected items, one textured GLB per item and import instructions. Document Pro, the manual import and the rigid attachment limit. Check the base by comparing it against true mesh removal. Verify mobile and full contents separately. Keep private models and media out of the public repository. Reopen the saved bytes, validate glTF and VRM behaviour, rerun all established pose checks and compare untouched expressions, materials, textures and spring settings against the baseline. Summarise the changes and disclose warnings or untested devices. Preserve the previous working revision.
 
 ## Bug report template
 
@@ -44,6 +46,7 @@ Copy the following fields into an issue. Remove names, tokens, file paths, priva
 Title
 Model format and revision
 Host, version, OS, device and camera input
+Package edition, import path, visible item names and chosen attachment Type
 Expected result
 Actual result
 Steps to reproduce

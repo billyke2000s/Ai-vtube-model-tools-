@@ -78,13 +78,29 @@ The old ear silhouette had little steps around the outer rim and lobe. [sculpt16
 
 - The **crescent clip** uses inner and outer arcs, a bevelled curved section, a star and violet stones. The **cuff** follows a short upper-ear arc and moves rigidly with the head. [gothic16.py](../reference/gothic16.py) and [jeweller.py](../reference/jeweller.py) construct the parts.
 - The **choker** fits the actual neck. [collar16.py](../reference/collar16.py) traces rays against the selected throat triangles. [fit16.py](../reference/fit16.py) measures 120 azimuths at seven offsets around a shaped centreline. [ribbon16.py](../reference/ribbon16.py) smooths the sampled radii, restores clearance at protrusions, adds 2.64 mm to the fitting radius, and interpolates skin weights. The front setting and decorative trim follow the fitted surface.
-- [violet16.py](../reference/violet16.py) creates separate named meshes inside the avatar. Base models in this step are intermediate checks. Users of the final build only need one avatar.
+- [violet16.py](../reference/violet16.py) creates separate named meshes inside the avatar. Base models in this step are intermediate checks. For a new VCam pack, use the v18 base generated from the final switched file.
 
 ## v17 · Repair the inner lock and make the jewellery switchable
 
 A three-quarter view exposed a skin-coloured triangle and a thin line beside the lips. The colour came from an earlier facial bake spilling onto adjacent hair. A second, deeper surface was visible through the same gap. [hair17.cpp](../reference/hair17.cpp) and [violet17.py](../reference/violet17.py) repair the shared atlas in local 3D space and protect adjacent chart interiors. A special pass covers tiny mobile triangles whose UV footprint misses every pixel centre. [Reproduce the diagnosis](diagnostics.md#worked-example-with-a-skin-coloured-lock-of-hair).
 
-The final pass uses the same [portable switch editor](../tools/vrm_tools.py) and [configuration](../examples/silver.json) supplied here. It appends three independent binary controls. The old 68 expression definitions, existing accessor values, materials, skin and secondary animation data were checked against v16. The same case can be rebuilt from the two private inputs with [replay.sh](../reference/replay.sh).
+The v17 pass uses the same [portable switch editor](../tools/vrm_tools.py) and [configuration](../examples/silver.json) supplied here. It appends three independent binary controls. The old 68 expression definitions, existing accessor values, materials, skin and secondary animation data were checked against v16. The same case can be rebuilt from the two private inputs with [replay.sh](../reference/replay.sh).
+
+## v18 · Rebuild the band and split the packages
+
+The v17 choker had a continuous mesh. The front dipped approximately 31 mm below the side peaks, so from the front the collar looked like two raised tabs. A check for open edges alone would accept that result. We also needed to test its silhouette. The second issue had a different cause. Three working VRM expressions did not give the user three tiles in VCam Camera’s Accessories tab.
+
+### Fit a smooth loop
+
+1. [band18.py](../reference/band18.py) works in display millimetres around the measured neck axis at X = −5 and Z = −44. With `a` in radians and zero facing forward, the centreline height is `1424.1 + 5.95 sin²(a) + 1.3 (1 − cos(a))`. Both the height and slope are continuous across the back seam. The measured rise is about 7.32 mm. Fit a new axis and height range to each character.
+2. Trace 160 evenly spaced directions at nine heights from −8 to +8 mm relative to that line. Sample the first skin intersection and its weights using [collar16.py](../reference/collar16.py). Exclude hair. Inspect multiple hits near shoulders. An outward ray that passes through the neck and then the jacket can produce a sharp spike if the outermost hit wins.
+3. Smooth the radius cyclically. Compensate for lost peaks and add 2.15 mm before shaping the cross section. The full velvet shell uses 128 sections by 19 rows. Mobile uses 80 by 13. Connect the last section to the first and the inside to the outside. Keep the trim continuous. Close the band behind a small clasp while leaving room under the jaw for the large stone.
+4. Sample upper chest, neck and head weights at each point. Blend the central ornament towards its own common weight sample to limit bending. Normalise each row. [violet18.py](../reference/violet18.py) replaces the exported band attributes, indices and hide deltas. Reusing old deltas after a vertex count change can leave visible fragments.
+5. Run [the geometric and packaging tests](diagnostics.md#choker-and-package-checks). Orbit with hair hidden, inspect the profile with the hair restored, and repeat in real tracking. A clipped camera view of a continuous band can look like a missing section.
+
+### Keep the two delivery routes independent
+
+The Embedded build carries the three named meshes and hide expressions. The [VCam exporter](../tools/vcam_pack.py) reads that same final file, removes the selected items from a copy and emits one loose object per item. The original swinging cross remains part of the base rig. This keeps the ear and its motion intact when the cuff comes off. A detached choker cannot use the avatar’s live skin weights. See [VCam installation and limitations](vcam.md).
 
 ## What varies on a rebuild
 

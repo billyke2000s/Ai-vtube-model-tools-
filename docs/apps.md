@@ -4,7 +4,7 @@
 
 For this project, try **Warudo on Windows** if individual wardrobe shortcuts matter most. **VSeeFace** is a second route using VRM expressions. The Android target is **VCam Camera**. The three routes are based on the linked host documentation. The project tests run in three-vrm and the local browser viewer. A successful runtime test does not certify a particular host version or camera.
 
-Choose **one** avatar to import. Full retains the denser mesh and larger body and hair maps. Mobile trims the static geometry and texture sizes. Both contain the clip, cuff, choker and original cross. Unzip once if the host needs a `.vrm`.
+**Choose the package by the control you want.** For individual entries in the Android Accessories tab, follow the [VCam Pro import guide](vcam.md). For Warudo or VSeeFace, choose the Embedded edition and extract its single VRM. Full keeps the denser mesh and larger body and hair maps. Mobile reduces static geometry and texture sizes.
 
 ## Warudo
 
@@ -33,10 +33,9 @@ When a hotkey does nothing, check for a running VMC receiver applying incoming b
 
 ## VCam Camera on Android
 
-1. In the avatar picker, import the new VRM via **Files**. The [VCam guide](https://docs.vcamapp.com/en/vcamcamera/avatar/) also describes ZIP import. If a ZIP is rejected, extract the single VRM and choose it.
-2. Select the new avatar entry. Confirm that all three pieces are present by default. In **Expression**, look for the custom hide clips or their thumbnails. Hold an available entry to preview it and tap it to keep it active. Check persistence and combinations on that particular app version.
-3. The **Accessories** tab is a separate feature. VCam documents its own accessory list and importing additional objects, including GLB on Android. Its guide does not promise that a named mesh embedded inside a VRM will automatically appear there. Custom VRM clip exposure on Android is unconfirmed.
-4. If the clips are missing, compare with the local viewer. If all three work locally, record the app version and exposed expression list. Keep the one-file avatar intact. There is no need to import another copy of the jewellery. An app that ignores custom clips will show the default set.
+For the **Accessories** tab, extract the VCam pack. In **Avatar → Add → Files** select its base VRM. At the end of **Accessories**, use **Add → Files** separately for the clip, cuff and choker. Custom imports require Pro. Long-press an item for **Adjust Position**. See the [step-by-step guide, dimensions and troubleshooting](vcam.md) and [VCam's Android instructions](https://docs.vcamapp.com/en/vcamcamera/avatar/).
+
+For a pre-fitted set, choose Embedded and import its VRM under Avatar. The clip, cuff and choker start visible. VCam’s guide does not document automatic catalogue entries from custom VRM expressions. Exposure of these expressions on Android remains unverified.
 
 ## Device check before going live
 

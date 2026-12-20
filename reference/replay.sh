@@ -32,3 +32,12 @@ for suffix in '' _Mobile; do
 done
 python quality17.py
 python hair17.py 17
+python violet18.py
+for suffix in '' _Mobile; do
+  name="Midnight_Violet_v18$suffix"
+  python ../tools/vrm_tools.py pack "$name.vrm" "${name}_Embedded.zip"
+  python ../tools/vcam_pack.py "$name.vrm" "${name}_VCam.zip" ../examples/silver.json
+done
+python quality17.py 18
+python quality18.py
+python hair17.py 18
