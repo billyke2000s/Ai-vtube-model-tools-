@@ -1,0 +1,8 @@
+numpy==2.3.5
+scipy==1.17.0
+Pillow==13.0.0
+pymeshfix==0.18.1
+fast-simplification==0.2.0
+triangle==20250106
+meshoptimizer==0.2.30a0
+xatlas==0.0.11

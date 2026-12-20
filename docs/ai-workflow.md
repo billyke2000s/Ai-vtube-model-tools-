@@ -1,0 +1,67 @@
+# Working with a coding assistant
+
+[Overview](../README.md) · [Blank worksheet](../examples/landmarks.md) · [Troubleshooting](diagnostics.md)
+
+The useful unit of work was one reproducible defect, one controlled change and one test that could fail. These prompts are reusable instructions for another project. They describe the engineering process and do not require a private chat transcript.
+
+## Prepare the handoff
+
+Keep an immutable source, the last working export and a revision folder. Run [the inventory](../README.md#inspect-a-model). If you are sharing material with a service, choose only the assets and metadata that you have permission to provide. A cropped screenshot of a glitch, its angle and the relevant mesh names can sometimes be enough.
+
+### Pass 1 · Inventory
+
+> Read this repository's README and porting guide. Inspect my supplied model without writing to it. Report the exact format, primitive and texture layout, coordinate axes, joint maps, face targets, VRM bindings, springs, missing components and external files. Explain what you measured, what is inferred and what remains unknown. If I provided a source mesh and a working VRM, list what is worth retaining from each. Make a landmark worksheet for my files. Do not assume Midnight Violet's vertex indices, joint indices or dimensions.
+
+### Pass 2 · Establish a baseline
+
+> Render my original and current export with identical camera settings, front, both sides, back, three-quarter and underneath. Save neutral, wink, smile, jaw at 10% and 100%, head tilt and one raised arm. Give each frame a reproducible camera and pose record. Identify the failing view and a protected region that already looks correct. Keep all private data in the working directory.
+
+### Pass 3 · Repair a visual issue
+
+> Reproduce the highlighted defect on the actual mesh. Report the first visible primitive, triangle, rest and posed positions, UV, texture pixel, joint weights and any active morphs. Hide the suspect surface to distinguish painted colour, a hole, geometry behind it or a bad deform. Make the smallest supported repair on a fresh output. Compare the original crop and matching mobile crop, then orbit across both edges. If a screenshot is the only available evidence, label the diagnosis provisional.
+
+### Pass 4 · Facial performance
+
+> List the input expression names actually exposed by my host and map them to existing target names. Measure the centre and corner lip gaps at 0, 10, 25, 50, 75 and 100% input. Test direct jaw motion separately from vowels and combined smile. Keep teeth, tongue and lining synchronised. Prove that mouthClose seals an open jaw. Check each eye alone from above and below and repeat while the head turns. Explain any difference between a direct slider result and live camera tracking.
+
+### Pass 5 · Costume and springs
+
+> Compare a relaxed pose with an overhead wave. Locate unwanted arm influence on the torso and measure it before and after. Preserve useful sleeve deformation. Inspect each secondary branch for a parent, weighted mesh, tail and collider clearance. Keep attachment points fixed. Test a turn, sudden stop and return to rest. Record parameters, time step, peak displacement and any clipping. Never copy a spring group by guessed node index.
+
+### Pass 6 · One-file wardrobe
+
+> Keep each accessory on a separately named mesh within the same avatar. Propose a safe mesh-local interior anchor for each and explain how you measured it. Preserve the ear, hair and underlying clothes. For VRM 0.x, generate a switches configuration for this file, add binary custom clips, and test all combinations against true mesh hiding at several angles. Identify which features the target app documents. Mark any host menu behaviour you could not test.
+
+### Pass 7 · Release
+
+> Produce a full export and a mobile export only if both are useful. Put exactly one self-contained VRM at the root of each ZIP. Keep intermediate source and accessory files private. Reopen the saved bytes, validate glTF and VRM behaviour, rerun all established pose checks and compare untouched expressions, materials, textures and spring settings against the baseline. Summarise the changes and disclose warnings or untested devices. Preserve the previous working revision.
+
+## Bug report template
+
+Copy the following fields into an issue. Remove names, tokens, file paths, private URLs and unneeded identifying details.
+
+```text
+Title
+Model format and revision
+Host, version, OS, device and camera input
+Expected result
+Actual result
+Steps to reproduce
+Angle, zoom and pose
+Mesh, primitive, triangle and UV if relevant
+Expression names, weights and whether combined
+Does it happen in the local viewer
+First known affected version
+Last known good version
+Relevant validation messages
+Cropped evidence if safe to share
+```
+
+## Review before merging
+
+- Can another person reproduce the problem using the recorded steps?
+- Was the output reloaded from disk and the archived payload verified?
+- Are unrelated expressions, physics, seams and textures still intact?
+- Are changed numbers tied to measured landmarks or clearly labelled starting values?
+- Have the project-specific checks been separated from the tests anyone can run?
+- Does the public change include only code, documentation and safe examples?

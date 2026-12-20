@@ -1,0 +1,13 @@
+{
+  "bindings": [
+    {"expression": "A", "target": "jawOpen", "weight": 82},
+    {"expression": "I", "target": "jawOpen", "weight": 16.5},
+    {"expression": "U", "target": "jawOpen", "weight": 15.5},
+    {"expression": "E", "target": "jawOpen", "weight": 24},
+    {"expression": "O", "target": "jawOpen", "weight": 49},
+    {"expression": "O", "target": "mouthFunnel", "weight": 76}
+  ],
+  "springs": [
+    {"comment": "Earring", "stiffiness": 0.14, "dragForce": 0.29, "gravityPower": 0.205, "hitRadius": 0.0032}
+  ]
+}

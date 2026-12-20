@@ -1,0 +1,5 @@
+[
+  {"mesh": "Crescent Star Clip",   "expression": "HideClip",   "anchor": [0.008, 1.523, 0.044]},
+  {"mesh": "Silver Helix Cuff",    "expression": "HideCuff",   "anchor": [0.008, 1.523, 0.044]},
+  {"mesh": "Violet Velvet Choker", "expression": "HideChoker", "anchor": [0.006, 1.410, 0.048]}
+]

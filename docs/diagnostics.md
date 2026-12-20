@@ -1,0 +1,85 @@
+# Debug a surface before editing it
+
+[Overview](../README.md) · [Porting guide](porting.md) · [Host checks](apps.md)
+
+## Pick a triangle
+
+Run `npm ci --prefix verify` once, then `node verify/preview.mjs`. Open [the local viewer](http://127.0.0.1:4317/). Choose a single embedded VRM or GLB. The viewer needs WebGL2. Turn the model, zoom in and click the suspicious surface. Right-drag to pan with a mouse.
+
+| Readout | Meaning |
+| --- | --- |
+| Mesh / primitive / triangle | Zero-based identifiers within this export. The face number is relative to the loaded primitive. |
+| World m | Hit position in the posed viewer scene. VRM 0.x may be rotated to face the camera. |
+| Rest local | Same barycentric point on the mesh's original position attribute, before morphs, skinning and scene transforms. |
+| UV0 | Raw interpolated first UV set. It can differ from the texture transform. |
+| Base pixel | Estimated base texture pixel where a supported UV0 map is present. The displayed dimensions are the loaded image dimensions. |
+
+Pick two nearby points and one on the neighbouring good surface. Turn off the suspect object under **Mesh visibility** and look behind it. The picker intersects geometry. Transparent cards, outlines or an extra shell may catch the ray before the surface you intended. Hide that mesh and repeat. This is a geometric probe, not a GPU readback. Filtering, texture compression, shader lighting and mipmaps can change the final displayed colour.
+
+## Worked example with a skin-coloured lock of hair
+
+A patch appeared on the inner hair beside the lips on screen left. It was hard to see in a frontal view. The same colour on the cheek would be correct, so a global colour replacement would damage the face.
+
+1. Reproduce the view. The first grid used yaw 0°, 18°, 32°, 47° and 64° at elevations 0°, −16° and +14°. The 32° view isolated the fault. [hair17.py](../reference/hair17.py) renders this comparison grid.
+2. Read the actual visible triangles. The case renderer stores depth, RGB, normals, mesh ID and face ID per pixel. [draw.cpp](../reference/draw.cpp) computes barycentric weights and bilinear UV sampling. The bright streak was on mesh 2, **Facial contours**, even though it looked like a hair mesh. Meshes 1 and 2 share the same portrait texture.
+3. Compare projected and rest positions. In the original failing view the upper part crossed roughly (−71, 1475, 48) mm in display space. Part of the rear wall appeared near (−97, 1464, −67) mm. Several affected vertices had only head influence. Testing for hair joint names alone missed them.
+4. Inspect the colour source. [bake.cpp](../reference/bake.cpp) performs local colour corrections near the cheek. An area of the fused scan fell within those spatial bounds. Inspect cross-sections at multiple heights to find a transition that follows the lock. Keep the cheek side untouched.
+5. Rasterise the UV triangles from **both** primitives sharing the atlas. For each covered texel interpolate position and normal. The new shader combines a 3D mask, a warm-colour test and local fibre shading. It keeps existing dark strands and repairs the deeper surface separately. The mask eases out toward the temple. A first hard cutoff had created an obvious step below the eye.
+6. Inspect the smaller map independently. At 18° a mobile triangle near (−69.46, 1469.45, 25.89) mm still flashed pink. Its UV area was so small that no pixel centre sampled its interior. The [repair shader](../reference/hair17.cpp) seeds the bilinear footprint of tiny affected triangles in **unoccupied** gutter texels, then extends the changed chart borders. Covered neighbours are protected.
+7. Repeat the same angle sweep at both resolutions. Turn the model toward the opposite side to check that the face edge, ear, lids and eyebrow remain intact. Reopen the actual packed avatar before signing off.
+
+The final case check scans the first warm transition in a fixed cheek region for separated bright slivers. Thresholds, view centre and mesh IDs are character-specific. On a new avatar, define a positive example of the defect and a nearby protected patch before designing your test.
+
+### Reconstruct a UV sample
+
+For a hit with barycentric weights `a`, `b` and `c`, add the three UVs weighted by those values. With a conventional top-left image, untransformed UV0 and no wrapping, the approximate location is `floor(u × width), floor(v × height)` clamped to image bounds. For bilinear filtering, the continuous sample lies at `u × width − 0.5, v × height − 0.5`. Inspect all four texels and the surrounding gutter. Check texture transforms, UV set, wrap mode and vertical origin first. A chart can appear correct at 100% and still bleed when reduced.
+
+## Fault isolation
+
+| Symptom | Quick discriminator | Next action |
+| --- | --- | --- |
+| Skin appears on hair | Does the wrong colour stay attached to one triangle while orbiting? | Probe both surfaces, compare UVs, texture and skin weights. Repair only the affected chart or fix the intersecting mesh. |
+| White speck in a wink | Temporarily hide the eyeball | If it disappears, inspect the lid seal and sphere. If it remains, inspect liner or makeup pixels. |
+| Floating neck | Turn off shading and tilt the head | Compare duplicate positions in rest and motion. A fixed colour line calls for checking normals and baked shading. |
+| Teeth look like a flat bar | Look from below during a broad vowel | Fit the arches, depth and contact shadows. Keep the upper teeth fixed. |
+| Lip corners tear | Combine a smile with a small jaw opening | Match outer and cavity rim deltas in each contributing target. |
+| Upper trim stretches while waving | Compare rest, arms down and one arm raised | Check torso vertices for unwanted shoulder and upper-arm influence. |
+| Cross rotates rigidly with head | Compare the pendant tip to a head-fixed point after stopping | Confirm the link and cross have their own weighted joints, a terminal point and an active spring. |
+| Accessory sticks halfway | Set its named clip directly to zero and one | Use a binary clip, disable long transitions or toggle the mesh. |
+| Accessory still casts a fragment | Compare the morph with true mesh removal | Check mixed weights, outline pass and anchor placement. |
+| Correct locally, wrong on phone | Compare the same model revision in the viewer and the host | Check for importer caching, reduced textures, host-specific expression lists or tracking settings. |
+
+## Release checks
+
+### Any self-contained avatar
+
+```sh
+python -m unittest discover -s tests -v
+python tools/vrm_tools.py inspect "../avatars/switched.vrm" --json > ../avatars/report.json
+node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
+python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/ready.zip"
+```
+
+Omit the JSON argument to `check.mjs` for a basic load with no configured switches. With a switch configuration the checker validates glTF, loads three-vrm, selects each possible combination and tests endpoints 0/1 and fractional values 0.24/0.76. It checks binary flags, morph influences, finite transforms and corresponding primitives while updating the head and expressions. Use batches of at most eight switches to bound the combination count. For three items there are eight possible sets.
+
+The Node check uses a texture stub. It can exercise the skeleton, spring simulation and expression weights without a GPU. It cannot verify colours, transparency, texture decoding or the actual image. Use the browser viewer and the target app for those. A zero-error glTF report does not guarantee VRM behaviour. On the case files the validator gave one warning, `INVALID_EXTENSION_NAME_FORMAT` at `/extensionsUsed/0` for the historical `VRM` extension, plus informational messages including lack of extension validation. Investigate different warnings on your own file.
+
+### Original case checks
+
+[quality17.py](../reference/quality17.py) requires the case layout. It decodes the textures, checks geometry indices, weights, joints and target bindings, then performs the following regressions on both full and mobile builds.
+
+| Test | Pass condition |
+| --- | --- |
+| 71 expression groups, applied individually | Finite tested surfaces and a matched 76-point mouth and lining rim within 0.000001 m |
+| Central neck in the selected torso region | No open or non-manifold edges in the region, and duplicate trajectories match within 0.0001 mm in six poses |
+| Left and right blinks | No bright eye-mesh pixels in the monitored crop at seven view angles per eye, plus a sampled eyeliner texture check |
+| Arm lift and garment | Report median, 95th percentile and maximum displacement at the outer garment and a separate arm displacement. Review these values visually. |
+| Earring | The rigid studs, link and cross use the intended joint slots |
+| Accessories | Render eight combinations at four camera angles each. Hidden parts must contribute no visible samples. Compare colour and depth with the selected meshes excluded. |
+| Hair | Check the previously failing inner edge at 18°, 32° and 47° on both texture sizes |
+
+[measure.py](../reference/measure.py) prints the signed lip response and checks monotonic opening and the open-jaw seal. The [motion exercise](../verify/perform17.mjs) drives a 60 Hz simulation, with a two-second warm-up and 14 seconds of recorded movement. The accompanying [renderer](../reference/show17.py) produces 420 frames at 30 fps. The motion is scripted. It does not measure real webcam accuracy.
+
+### Before distributing a copy
+
+Check the archive contains exactly the intended avatar, extract it into a fresh folder, reopen it, test cold launch in the host, then close and reopen the scene. Compare the original file and the extracted file byte-for-byte. Keep the original and the last known good version. Inspect metadata, author fields, embedded thumbnails and usage settings before sharing anything externally.
