@@ -1,8 +1,23 @@
 # Build a 3D VTuber with an AI assistant
 
-[Home](../README.md) · [Prompts for individual fixes](ai-workflow.md) · [Local inspector](../README.md#look-at-the-moving-model) · [Worked example](build.md)
+[Home](../README.md) · [AI workflow](ai-workflow.md) · [Practical exercise](quickstart.md) · [Local inspector](../README.md#look-at-the-moving-model) · [Worked example](build.md)
 
-Start with your own character. Your first target is a file that opens in your chosen app, still looks like your character, turns its head, blinks and speaks. You can get there from a picture, a generated mesh, a rigged GLB or an existing VRM. Skip the stages you can already demonstrate.
+**Start with the performance you want.** An expressive singer, a masked pilot, a talking fox and a static desk companion need different controls. A character you like may already work. First establish which parts to keep, which to build and which still need a test.
+
+**New to 3D?** Try the [practice models](quickstart.md). They run locally, include a complete GLB-to-VRM exercise and need no files from the worked example. If you use an AI that can run code, give it the [agent instructions](../AGENTS.md) and your goal.
+
+## Choose controls for this character
+
+| Performance | First useful test | A sensible design decision |
+| --- | --- | --- |
+| Talking humanoid | Compare a soft syllable, a held vowel and a blink while turning. | Preserve working eye and lip shapes. Add only the missing movements the tracker can send. |
+| Visor or animated display | Trigger one visible state and one voice response. | A material change or graphic shape can convey speech without a jaw, teeth or lips. Test whether the host supports the effect. |
+| Fur, muzzle, long ears or wings | Compare a side view at rest and during the intended movement. | Measure muzzle depth or wing clearance. Keep ear and tail controls separate from facial speech. |
+| Masked or deliberately silent avatar | Test head tracking, gaze, gesture or a deliberate cue. | An immobile mouth can be a design choice. Record that intent in the brief. |
+| Quadruped or nonhuman skeleton | Verify that the intended app can drive the skeleton before building detail. | Choose a compatible custom rig or a deliberately designed humanoid proxy. Never assign random bones to satisfy an importer. |
+| Removable item | Fit the pivot to a moving anchor and observe one turn and stop. | A rigid prop can be complete with no face or limb rig. Test item import in its actual host. |
+
+Pick one **pass condition** and one **protected feature**. For example, “The wing tips stay clear of the backpack in a full flap, and the folded silhouette stays the same.” If the file already passes, record that and move on. If the behaviour is unknown, run the smallest test that can decide it. If it fails, keep a reproducible view and change one cause at a time.
 
 ## 1. Give your assistant a useful starting point
 
@@ -17,21 +32,22 @@ https://github.com/billyke2000s/Ai-vtube-model-tools-/blob/main/docs/master-guid
 My target app, platform and version are [fill in].
 I have [image, GLB, VRM, Blender project, optional older working rig].
 Keep [face shape, makeup, hair, outfit, proportions or controls I like].
-The first thing to solve is [one issue, when it happens and what I expect].
+My first success condition is [what should happen during which action].
 
-Inspect my actual files first. Say which ones you can open. Identify the
-skeleton, skin weights, animation clips, eye and lip geometry, shape keys,
-VRM bindings, textures and physics. Mark anything you cannot verify.
+Read AGENTS.md. Inspect my actual files and run the relevant local checks
+if available. Identify evidence for each goal, including custom mechanisms.
+Separate proven behaviour, name-based guesses and untested features.
+Suggest what to keep, build or test. Skip unrelated repairs.
 Use my own landmarks. Keep the original intact and work on a new copy.
 
-If you can edit the files, do one working pass, reopen the saved export
-and show a matched before and after. Check an unaffected feature too.
+If you can edit, build a minimal working pass, reopen the export and
+compare matching views. Iterate on failures. Check an unaffected feature too.
 If you only have screenshots, tell me the smallest next test that will
 distinguish the likely causes. Keep a short log for the next chat.
 Separate actual test results from anything still needing my camera or app.
 ```
 
-**Optional shortcut.** Open the [local inspector](../README.md#look-at-the-moving-model). Click the affected surface, then choose **AI brief**. It fills in model counts and the clicked location. Add your goal, target app and protected details. Review the text before copying it. A brief gives the assistant evidence for a diagnosis. To edit the model it still needs access to the asset or an editor you control.
+**Optional shortcut.** Open the [local inspector](../README.md#look-at-the-moving-model). Choose an intended use, inspect **Checks and next steps** and optionally click a surface. **AI brief** includes the workflow, target hints, binding categories, suggested tests and numeric pick. Add your goal, target app and protected details. Review the text before copying it. A brief gives the assistant evidence for a diagnosis. To edit the model it still needs access to the asset or an editor you control.
 
 ## 2. Decide what you have
 
@@ -39,6 +55,8 @@ Separate actual test results from anything still needing my camera or app.
 | --- | --- | --- |
 | A description or reference art | Generate or model the character in 3D. Use a neutral expression and separate the arms from the torso in the reference. | Front, side and back views of a textured model |
 | A mesh with no working skeleton | Fit and weight a humanoid rig in a 3D editor or try an auto-rigger on a copy. | One bent elbow and a turning head that move the intended surfaces |
+| A rigged humanoid GLB with a working face | [Inspect and review the GLB mapping](quickstart.md#review-your-own-mapping) for a VRM 1 target, or use an appropriate exporter. | A reloaded humanoid whose controls move the right surfaces |
+| An existing avatar with no known defect | Run a baseline, verify the intended performance and skip speculative changes. | Same revision performing the goal in the target app |
 | A GLB that plays an animation | Inspect the rig and check the face separately. Identify which bones and targets exist. | An inventory distinguishing body animation, facial motion and VRM mapping |
 | A working VRM with a specific defect | Reproduce that defect before rebuilding anything. Keep a copy that still tracks. | A failing view and one view that must remain unchanged |
 | A good-looking mesh plus an older VRM | Align the two rest poses. List which visual and movement features to keep from each. | A side-by-side comparison with matching scale, camera and orientation |
@@ -74,7 +92,17 @@ In this build we took the character’s appearance, source textures, proportions
 
 A **mesh** is a surface. A **skin** tells vertices how strongly to follow each joint. A **morph target** or **shape key** stores a shape change such as closing an eyelid. A **VRM expression** connects a named control to the changes it should drive. A **host** is the app that loads your avatar and controls it while you perform.
 
-Use **AI brief** or the [Python inspector](../README.md#inspect-a-model). With both a source and an old avatar, inspect them separately.
+Run the [local audit](quickstart.md#2-read-the-results-before-editing), choose **AI brief** in the viewer or use the [Python inspector](../README.md#inspect-a-model). Inspect each source separately. If the purpose is unclear, leave it open. Distinguish a declared feature from a feature that moves the right surface.
+
+| Feature | Evidence | Decision | Test to pass |
+| --- | --- | --- | --- |
+| Example body | Head and arm move separately in a reloaded file. | Keep the existing rig. | Repeat after any facial edit. |
+| Example face | Two raw controls move fabric and a tail. | Check alternate face controls. Build speech only if requested and absent. | Open and close the muzzle on cue without moving the coat. |
+| Example accessory | No accessory requested. | Skip this stage. | None needed. |
+
+Replace these rows with your character’s requirements. Record both what works and what is still unknown.
+
+### Interpret the evidence
 
 | Observation | What it tells you | Next check |
 | --- | --- | --- |
@@ -91,6 +119,8 @@ Keep a [private worksheet](../examples/landmarks.md) with the units, bone names,
 
 Choose the VRM version supported by your target app. Keep a working VRM 1.x project in that format when the host supports it. The switch, tuning and VCam packaging scripts here edit VRM 0.x. The viewer and inventory support both versions.
 
+**Already rigged and skinned?** If you can verify the neutral T-pose, +Z forward, supported GLB layout and a VRM 1 host, try the [reviewed builder](quickstart.md#build-a-vrm-1-copy-from-a-suitable-glb). Otherwise use a VRM-aware editor. A host that needs VRM 0.x requires its own compatible export.
+
 One route uses [Blender with the VRM Add-on](https://vrm-addon-for-blender.info/en-us/create-humanoid-vrm-from-scratch/). Other VRM-aware editors can do the same job.
 
 1. Import the model and save an editable copy. Disable playback and check the neutral pose. Match the head height, shoulder width and feet to your references.
@@ -102,7 +132,9 @@ One route uses [Blender with the VRM Add-on](https://vrm-addon-for-blender.info/
 
 ## 5. Give the face independent controls
 
-Work on a copy with materials disabled briefly. An eye painted on the cheek still looks like an eye in a normal render. The untextured view shows whether there are actual lids and an opening behind them.
+First establish whether the character needs a moving face. In the inspector choose **Face checks** to match your design. A masked performance can use eyes alone. An animated screen can switch texture states. For speech without visible lips, test the intended cue directly. Skip this section for a design without face controls.
+
+For a sculpted humanoid face, work on a copy with materials disabled briefly. An eye painted on the cheek still looks like an eye in a normal render. The untextured view shows whether there are actual lids and an opening behind them.
 
 1. **Eyelids.** Move one blink target at a time. Where the face is fused, build or reshape upper and lower lid edges and put an eye surface behind them. Make the edges meet at both corners. Test partial closure, full closure and a downward camera angle.
 2. **Lips.** Look for separate upper and lower edges. If missing, build a rim and recessed mouth interior. Keep upper teeth attached to the skull. Move lower teeth and tongue with the jaw. Test a small opening before a wide one.
@@ -115,9 +147,11 @@ Work on a copy with materials disabled briefly. An eye painted on the cheek stil
 
 Ask the assistant to measure both corners and the centre at **0, 10, 25, 50, 75 and 100%**. If the export responds smoothly but a held syllable jumps in the app, test one tracking source at a time. See [speech, blinks and motion](motion.md).
 
+If you can pick the relevant vertices on a VRM, use [two-point measurement](quickstart.md#measure-your-own-points) to compare the same pair under a control and a combination. For a display face, check the actual pixels or graphic states instead.
+
 ## 6. Fix a defect without losing the likeness
 
-Give the assistant one bad view and one protected view. Ask it to recreate both with the same lens, pose and light. Use this order when the cause is unclear.
+Skip this section if the goal passes. For any unfamiliar symptom, start with the [general isolation procedure](diagnostics.md#fault-isolation). Give the assistant one bad view and one protected view. Ask it to recreate both with the same lens, pose and light. Use this order when the cause is unclear.
 
 | Test | If the defect changes | Investigate |
 | --- | --- | --- |
@@ -135,7 +169,7 @@ When the fix passes, record what changed and keep a named export. If it fails, r
 
 ## 7. Add motion and wardrobe controls
 
-Anchor hair or jewellery to the right joint. For a dangling piece, keep the stud fixed, weight a moving chain beneath it and add secondary motion. Turn quickly, stop and watch the tip settle. Check the same movement with physics off. For clothing, lift an arm and examine the armpit, sleeve and nearby fabric together.
+Skip optional additions unless they serve the performance. For an appendage, give the root a stable attachment and test its full range before adding secondary motion. Anchor hair or jewellery to the right joint. For a dangling piece, keep the stud fixed, weight a moving chain beneath it and add secondary motion. Turn quickly, stop and watch the tip settle. Check the same movement with physics off. For clothing, lift an arm and examine the armpit, sleeve and nearby fabric together.
 
 Choose how the person will remove an accessory **before** packaging it.
 
@@ -149,7 +183,7 @@ For both editions, compare the bare base against the complete avatar with all se
 
 ## 8. Test the exact file you will use
 
-Extract the delivery ZIP into an empty folder. Open its contents. A successful editor preview can hide missing textures, missing expression bindings or an old model in the app cache.
+Open the exact deliverable. For an archive, extract it into an empty folder and open its contents. [Compare revisions](quickstart.md#compare-and-deliver) and check that a disappearing warning reflects the intended change. A successful editor preview can hide missing textures, missing expression bindings or an old model in the app cache.
 
 - **File check.** Inspect the exported format, missing resources, triangle counts, expression names and springs. Check [validation results](diagnostics.md#release-checks).
 - **Movement check.** Recreate the same views and poses on the exported bytes. Test the previous defect and a nearby area that should have stayed the same.
@@ -166,11 +200,11 @@ Goal and target app
 Files and roles of each
 Last working revision and editable source
 Features to preserve
-One remaining problem and how to reproduce it
+Next desired behaviour or remaining issue, if any
 Which pose, control value and camera angle show it
 What changed last and what was measured
 Checks passed on disk, in the viewer and on device
 Untested behaviour and next smallest useful test
 ```
 
-For your next message, use a [focused repair prompt](ai-workflow.md). The [code and build history](build.md) are available when a specific step needs more detail.
+For your next message, use a [stage-specific prompt](ai-workflow.md). The [code and build history](build.md) are available when a specific step needs more detail.

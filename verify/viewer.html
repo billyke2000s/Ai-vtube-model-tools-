@@ -293,18 +293,126 @@
         padding: 6px 8px;
       }
     }
+    select,
+    #budget {
+      min-width: 0;
+      padding: 7px 9px;
+      font: 13px system-ui;
+      color: #f3edff;
+      border: 1px solid #4b425b;
+      background: #26232f;
+      border-radius: 8px;
+    }
+    #example {
+      margin-left: auto;
+      max-width: 200px;
+    }
+    #open {
+      margin-left: 0;
+    }
+    #result {
+      margin: 12px 0 7px;
+      font-size: 13px;
+      color: #91ded1;
+    }
+    #result[data-errors='true'] {
+      color: #ffad99;
+    }
+    #diagnostic summary {
+      font-size: 13px;
+      color: #d5bbff;
+    }
+    #diagnostic p {
+      margin: 9px 0;
+    }
+    #diagnostic b {
+      font-weight: 600;
+      color: #e5d6ff;
+    }
+    #budget {
+      width: 100%;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .filters label {
+      font-size: 12px;
+      color: #cbc1db;
+    }
+    .filters select,
+    .filters input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+    }
+    #exercise {
+      max-width: 124px;
+    }
+    nav {
+      flex-wrap: wrap;
+      right: 8px;
+      pointer-events: none;
+    }
+    nav > * {
+      pointer-events: auto;
+    }
+    .check {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 740px) {
+      header {
+        gap: 6px;
+        padding: 10px;
+      }
+      h1 {
+        font-size: 0;
+      }
+      h1 span {
+        font-size: 15px;
+        letter-spacing: -0.3px;
+      }
+      #example {
+        width: 36%;
+      }
+      #open {
+        padding: 8px 10px;
+      }
+      nav select,
+      nav button {
+        font-size: 12px;
+        padding: 6px;
+      }
+      #exercise {
+        width: 100px;
+      }
+    }
   </style>
   <header>
     <h1><span>AI VTuber</span> Avatar inspector</h1>
-    <small>Local preview</small><button id="open">Open model</button
-    ><input type="file" id="file" accept=".vrm,.glb" hidden />
+    <small>Local preview</small>
+    <select id="example" aria-label="Load a practice model">
+      <option value="">Try an example</option>
+    </select>
+    <button id="open">Open model</button><input type="file" id="file" accept=".vrm,.glb" hidden />
   </header>
   <main>
     <article id="stage">
       <canvas aria-label="3D model"></canvas>
-      <nav><button disabled id="body">Full body</button><button disabled id="head">Face</button></nav>
+      <nav>
+        <button disabled id="body">Full body</button><button disabled id="head">Face</button
+        ><select id="exercise" disabled aria-label="Preview pose">
+          <option value="">Rest pose</option>
+          <option value="turn">Head turn</option>
+          <option value="nod">Nod</option>
+          <option value="left">Left arm up</option>
+          <option value="right">Right arm up</option>
+        </select>
+        <button id="sheet" disabled title="Save six rendered views of this model">Save views</button>
+      </nav>
       <div id="message" role="status">
-        Open a VRM or GLB to begin<br /><small>The model stays in this browser.</small>
+        Open a VRM or GLB, or try an example<br /><small>The model stays in this browser.</small>
       </div>
       <div id="hint">Drag to orbit · Scroll to zoom · Click to inspect</div>
     </article>
@@ -315,6 +423,36 @@
           <button id="briefOpen" disabled>AI brief</button>
         </section>
         <p id="stats">Choose a self-contained avatar with embedded textures.</p>
+      </div>
+      <div class="part">
+        <div class="filters">
+          <label
+            >Intended use<select id="goal">
+              <option value="auto">Auto</option>
+              <option value="avatar">Humanoid</option>
+              <option value="creature">Creature</option>
+              <option value="item">Item</option>
+            </select></label
+          >
+          <label
+            >Triangle budget<input type="number" id="budget" min="0" step="1" placeholder="Optional"
+          /></label>
+        </div>
+        <label class="check" for="facePlan"
+          >Face checks
+          <select id="facePlan">
+            <option value="auto">Auto</option>
+            <option value="full">Eyes and speech</option>
+            <option value="eyes">Eyes only</option>
+            <option value="speech">Speech only</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <div id="result" role="status">Waiting for a model</div>
+        <details id="diagnostic" hidden>
+          <summary>Checks and next steps</summary>
+          <div id="checks"></div>
+        </details>
       </div>
       <div class="part">
         <section><h2>Surface probe</h2></section>
@@ -329,7 +467,7 @@
         <div id="meshes"></div>
       </details>
       <section>
-        <h2>Expressions</h2>
+        <h2 id="controlTitle">Expressions</h2>
         <button id="reset" disabled>Reset expressions</button>
       </section>
       <input id="query" type="search" placeholder="Filter by name" aria-label="Filter expressions" />

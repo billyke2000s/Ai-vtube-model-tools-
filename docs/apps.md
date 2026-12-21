@@ -2,7 +2,16 @@
 
 [Overview](../README.md) · [Switch design](switches.md) · [Tracking and physics](motion.md)
 
-For this project, try **Warudo on Windows** if individual wardrobe shortcuts matter most. **VSeeFace** is a second route using VRM expressions. The Android target is **VCam Camera**. The three routes are based on the linked host documentation. The project tests run in three-vrm and the local browser viewer. A successful runtime test does not certify a particular host version or camera.
+Start with the application you intend to use. Record its version and supported VRM format, how it drives the face, how it exposes custom controls, and whether it can attach loose items. Try a minimal import before building the rest. An existing, tested rig in the required version is valuable. The [reviewed GLB builder](quickstart.md#build-a-vrm-1-copy-from-a-suitable-glb) writes VRM 1 only. Use a compatible exporter for a VRM 0.x host.
+
+1. Import a copy with the essential geometry and bindings. Disable other trackers and optional effects.
+2. Confirm scale, neutral pose and direct movement. If a direct control works but the camera does not drive it, compare input names, orientation, tracking source and calibration.
+3. Test the required actions, then combinations. For an avatar with no removable items, skip all wardrobe instructions.
+4. Reload the scene, check persistence and record a short test on the actual device. Keep a separate status for each app.
+
+## Worked example with optional accessories
+
+The following names, three-item outfit, shortcut choices and packages belong to Midnight Violet. Substitute the actual controls of your avatar. For this project, try **Warudo on Windows** if individual wardrobe shortcuts matter most. **VSeeFace** is a second route using VRM expressions. The Android target is **VCam Camera**. The three routes are based on the linked host documentation. The project tests run in three-vrm and the local browser viewer. A successful runtime test does not certify a particular host version or camera.
 
 **Choose the package by the control you want.** For individual entries in the Android Accessories tab, follow the [VCam Pro import guide](vcam.md). For Warudo or VSeeFace, choose the Embedded edition and extract its single VRM. Full keeps the denser mesh and larger body and hair maps. Mobile reduces static geometry and texture sizes.
 

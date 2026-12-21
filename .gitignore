@@ -45,3 +45,15 @@ node_modules/
 !/docs/figures/portrait.webp
 !/docs/figures/source.webp
 !/docs/figures/switches.webp
+
+# Local sample outputs and reviewed profiles
+practice/
+*.profile.json
+*.audit.json
+*.brief.txt
+
+# Generated practice model captures for the guide
+!/docs/figures/orbit.jpg
+!/docs/figures/fern.jpg
+!/docs/figures/indigo.jpg
+!/docs/figures/practice.jpg

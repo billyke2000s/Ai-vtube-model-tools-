@@ -6,27 +6,35 @@ For a new chat, start with the [master guide](master-guide.md). For rigging and 
 
 ```mermaid
 flowchart TD
-    input[Inspect a private copy] --> rig{Humanoid present?}
-    rig -->|No| create[Build or fit a skeleton]
-    rig -->|Yes| pose[Test rest pose and skin]
-    create --> pose
-    pose --> loops{Moving eyelids and lips?}
-    loops -->|No| rebuild[Rebuild local surfaces]
-    loops -->|Yes| bind[Check expression bindings]
-    rebuild --> bind
-    bind --> parts[Split and fit accessories]
-    parts --> export[Export an embedded VRM]
-    export --> test[Rescan and pose the export]
-    test -->|Wrong surface| rebuild
-    test -->|Wrong weights| pose
-    test -->|Pass| host[Test on the intended host]
+    goal[Define one performance goal] --> type{What must move?}
+    type -->|Humanoid| rig{Usable body rig?}
+    type -->|Custom character| custom[Confirm host and control layout]
+    type -->|One prop| item[Fit anchor and pivot]
+    rig -->|No| fit[Fit skeleton and paint weights]
+    rig -->|Yes| baseline[Test the actual controls]
+    fit --> baseline
+    custom --> baseline
+    item --> baseline
+    baseline --> pass{Performance passes?}
+    pass -->|Yes| keep[Keep working features]
+    pass -->|Unknown| isolate[Run one distinguishing test]
+    pass -->|No| edit[Build or repair the missing part]
+    isolate --> baseline
+    edit --> baseline
+    keep --> export[Reopen the deliverable]
+    export --> host{Works in the host?}
+    host -->|Yes| log[Record the tested result]
+    host -->|No| debug[Compare host input and exported data]
+    debug --> baseline
 ```
+
+Choose the route for this source before opening any replay script. Use the [reviewed importer](quickstart.md#build-a-vrm-1-copy-from-a-suitable-glb) only for compatible, already rigged humanoids. A speech display can be a material effect. A mechanical arm can be rigid pieces. An item can need just a pivot. Apply the sections below only to features the creator wants.
 
 ## 1. Collect a baseline
 
 Make a private folder with `source`, `work`, `renders` and `out` subfolders. Copy the highest quality model available. Keep a previous exported VRM if it has useful hands, springs, expressions or a working importer configuration. Save a neutral front, each profile, a three-quarter view from each side, the back and a view under the chin. Match camera angle, projection, focal length and lighting between revisions.
 
-Run `inspect --json` separately on the source and the working avatar. A skinned GLB may have joints, animations and weight data without a VRM humanoid or facial expressions. A VRM has an extension describing its humanoid and other behaviours. A file containing only a static mesh still needs a rig.
+Run `inspect --json` separately on the source and the working avatar. A skinned GLB may have joints, animations and weight data without a VRM humanoid or facial expressions. A VRM has an extension describing its humanoid and other behaviours. A static mesh needs an appropriate rig if the goal includes skeletal motion.
 
 | Starting point | Minimal useful path |
 | --- | --- |
@@ -78,7 +86,7 @@ For a fitted item, sample both the garment and its underlying skin in a neutral 
 
 ## 6. Export in layers
 
-First export the minimal humanoid and materials. Reopen it. Add the face and verify the controls. Add springs, then accessories. Export an embedded VRM after each stage. Inspect the **exported** mesh names and target order before editing JSON or adding switches. Preserve the model's metadata and attribution. Keep camera renders and test settings alongside your private work log.
+Export the smallest useful rig and materials first. Reopen it. Add and test one requested feature per revision. For a talking humanoid this can mean facial controls followed by optional secondary motion. Preserve a working export at each stage. Inspect the **exported** mesh names and target order before editing JSON or adding switches. Preserve the model's metadata and attribution. Keep camera renders and test settings alongside your private work log.
 
 For a mobile variant, reduce static areas first. Keep vertex order in the moving face and the important seam borders. Downsample one atlas at a time and use the same camera crops to decide what was lost. Verify import size, frame rate, temperature and tracking on the actual phone. File size alone says little about memory usage.
 
