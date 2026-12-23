@@ -18,17 +18,9 @@ She started as a model from [Meshy](https://www.meshy.ai/) with a painted-on fac
 - hair and an earring that swing
 - a hair clip, ear cuff and choker you can switch off
 
-These are pictures of the real avatar, not concept art. Her model files are private, but [how she was built](docs/build.md) is all here.
+This is the real avatar, not concept art. See her [expressions](docs/motion.md), [full body](docs/master-guide.md#4-establish-the-first-working-export) and [before and after](docs/build.md#what-meshy-supplied). Her model files are private.
 
 <br clear="right">
-
-![Six faces: relaxed, wink, grin, laugh, pout and talking](docs/figures/expressions.webp)
-
-![Full body from the front, three-quarter view, back and waving](docs/figures/turnaround.webp)
-
-**Before and after.** The Meshy model is on the left and the finished avatar is on the right.
-
-![Midnight Violet as supplied by Meshy, then finished, from the same angle](docs/figures/source.webp)
 
 ## Start here
 

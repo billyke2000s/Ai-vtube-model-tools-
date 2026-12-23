@@ -98,6 +98,10 @@ One route uses [Blender with the VRM Add-on](https://vrm-addon-for-blender.info/
 3. Turn only the head. Raise only one arm. If the face pulls the collar or the hand moves the torso, inspect the weights before adding physics. Look underneath each joint.
 4. Set the intended material, metadata and usage settings. In Blender choose **File → Export → VRM (.vrm)**. Resolve exporter errors. Save a new revision, reopen it and try loading it in the target app.
 
+![Full body from the front, three-quarter view, back and waving](figures/turnaround.webp)
+
+*Check the body from every side and with an arm raised, not only from the front.*
+
 **Pass check.** The exported character is upright, faces the right way, keeps the intended scale and colours, and responds to an isolated head turn and arm movement. For alignment, weight transfer and the T-pose, see the [rigging walkthrough](porting.md) and [VRM format overview](https://vrm.dev/en/vrm/vrm_features/).
 
 ## 5. Give the face independent controls

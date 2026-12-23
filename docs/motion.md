@@ -2,6 +2,10 @@
 
 [Overview](../README.md) · [Build history](build.md) · [Device tests](apps.md#device-check-before-going-live)
 
+![Six faces: relaxed, wink, grin, laugh, pout and talking](figures/expressions.webp)
+
+*Midnight Violet’s face controls: relaxed, wink, grin, laugh, pout and talking.*
+
 ## Find which part of the system is limiting speech
 
 The host measures the face or audio. It maps that measurement to an expression. The VRM group binds one or more mesh targets. Each target adds a vertex displacement. A stronger jaw shape can help a weak response, but it cannot recreate motion the camera never sent.
