@@ -2,6 +2,13 @@
 
 Read [the master guide](docs/master-guide.md) and choose the path that matches the supplied files. The goal is a working version of the creator’s own character. Midnight Violet is a worked example. The images illustrate the checks to perform.
 
+## Rules for changing this repository
+
+- Midnight Violet is the only character shown here. Keep her pictures at the top of the README.
+- Never add demo, sample, practice or placeholder characters, or pictures of them.
+- Ask the owner before replacing, moving or removing any picture of her.
+- Pull the latest `main` before you start. Never restore the characters removed in `d7ed1c2`.
+
 ## First pass
 
 - Establish the requested app, platform, output format, one testable goal and the features to preserve. Use the information already supplied.
