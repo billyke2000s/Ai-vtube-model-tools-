@@ -81,6 +81,14 @@ python tools/vrm_tools.py inspect "../avatars/avatar.vrm" --json > "../avatars/r
 
 The detailed report includes names and bindings. Check it before sharing. Use the [inventory guide](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) to interpret the results.
 
+### Check it is a real avatar
+
+```sh
+python tools/strict_check.py "../avatars/avatar.vrm"
+```
+
+This fails a VRM that is built from stretched balls, bends nowhere, or has a missing or fake blink or mouth. Add `--mask` if the face is not meant to move. It cannot judge looks, so a clean result only means the file is ready for someone to look at.
+
 ### Make a switch
 
 For a VRM 0.x with a separate mesh named `Hat`, create [a configuration using your own measurements](docs/switches.md#make-a-configuration). Then run the following commands.

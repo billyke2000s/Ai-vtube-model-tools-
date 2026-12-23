@@ -64,6 +64,7 @@ For a hit with barycentric weights `a`, `b` and `c`, add the three UVs weighted 
 ```sh
 python -m unittest discover -s tests -v
 python tools/vrm_tools.py inspect "../avatars/switched.vrm" --json > ../avatars/report.json
+python tools/strict_check.py "../avatars/switched.vrm"
 node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
 python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/ready.zip"
 ```
