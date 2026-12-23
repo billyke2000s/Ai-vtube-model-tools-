@@ -107,4 +107,4 @@ This lists what is inside a GLB or VRM. Add `--json` for the full report, which 
 | [Switches](docs/switches.md) and [tuning](docs/motion.md) | No | Yes | No |
 | [VCam accessory pack](docs/vcam.md) | No | Yes | No |
 
-**These tools check and adjust avatars. They do not make one by themselves.** Your AI, or you in a 3D editor, still builds the eyelids, mouth and rig. The scripts in [reference](reference/README.md) are the ones used on Midnight Violet. They are there to learn from and will not run on a different model.
+**These tools check and adjust avatars. They do not make one by themselves.** Your AI, or you in a 3D editor, still builds the eyelids, mouth and rig. The scripts in [reference](reference/README.md) are the ones used on Midnight Violet. They are there to learn from and will not run on a different model ok.
