@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8" />
+<script type="importmap">
+  {
+    "imports": {
+      "three": "/m/three/build/three.module.js",
+      "three/addons/": "/m/three/examples/jsm/",
+      "@pixiv/three-vrm": "/m/@pixiv/three-vrm/lib/three-vrm.module.js"
+    }
+  }
+</script>
+<script type="module">
+  import * as T from 'three'
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+  import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm'
+  const W = 420,
+    H = 560,
+    COLS = 4
+  const gl = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+  gl.setSize(W * 2, H * 2)
+  gl.setClearColor(0x3b3547)
+  const scene = new T.Scene(),
+    cam = new T.PerspectiveCamera(22, W / H, 0.01, 100)
+  scene.add(new T.HemisphereLight(0xfffaff, 0xc1b0bf, 1.5))
+  const key = new T.DirectionalLight(0xfff8f5, 1.83)
+  scene.add(key, key.target)
+  const loader = new GLTFLoader()
+  loader.register((p) => new VRMLoaderPlugin(p))
+  const { vrm } = (await loader.loadAsync('/model')).userData
+  if (!vrm) throw Error('This is not a VRM')
+  VRMUtils.rotateVRM0(vrm)
+  scene.add(vrm.scene)
+  vrm.scene.traverse((o) => (o.frustumCulled = false))
+  vrm.scene.updateMatrixWorld(true)
+  const box = new T.Box3().setFromObject(vrm.scene),
+    tall = box.max.y - box.min.y
+  const bone = (n) => vrm.humanoid.getNormalizedBoneNode(n)
+  const head = vrm.humanoid.getRawBoneNode('head').getWorldPosition(new T.Vector3())
+  const face = new T.Vector3(head.x, (head.y + box.max.y) / 2 - (box.max.y - head.y) * 0.12, head.z)
+  const body = new T.Vector3(head.x, box.min.y + tall / 2, head.z)
+  const DOWN = { leftUpperArm: [0, 0, 1.2], rightUpperArm: [0, 0, -1.2] }
+  // VRM 0.x and 1.x face opposite ways, which flips the X and Z turns.
+  const flip = vrm.meta?.metaVersion === '0' ? 1 : -1
+  function draw({ yaw = 0, pitch = 0, close, room = 1.12, pose = {}, on = {} }) {
+    vrm.humanoid.resetNormalizedPose()
+    for (const [n, r] of Object.entries({ ...DOWN, ...pose })) bone(n)?.rotation.set(r[0] * flip, r[1], r[2] * flip)
+    vrm.expressionManager?.resetValues()
+    for (const [n, x] of Object.entries(on)) vrm.expressionManager?.setValue(n, x)
+    vrm.springBoneManager?.reset()
+    for (let i = 0; i < 60; i++) vrm.update(1 / 60)
+    const at = close ? face : body
+    const far = ((close ? (box.max.y - head.y) * 1.9 : tall * room) / 2) / Math.tan((11 * Math.PI) / 180)
+    const a = (yaw * Math.PI) / 180,
+      b = (pitch * Math.PI) / 180
+    const from = new T.Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b))
+    cam.position.copy(at).addScaledVector(from, far)
+    cam.lookAt(at)
+    key.position.set(at.x + Math.sin(a + 0.35) * 3, at.y + 2, at.z + Math.cos(a + 0.35) * 3)
+    key.target.position.copy(at)
+    gl.render(scene, cam)
+  }
+  const up = { leftUpperArm: [0, 0, -1.1] }
+  const FACE = [
+    ['Face front', { close: 1 }],
+    ['Face 3/4', { close: 1, yaw: 40 }],
+    ['Face side', { close: 1, yaw: 90 }],
+    ['Under the chin', { close: 1, yaw: 25, pitch: -30 }],
+    ['Eyes shut', { close: 1, on: { blink: 1 } }],
+    ['Left wink', { close: 1, on: { blinkLeft: 1 } }],
+    ['Mouth open (aa)', { close: 1, on: { aa: 1 } }],
+    ['Smile + talking', { close: 1, on: { happy: 0.7, ih: 0.6 } }],
+  ]
+  const BODY = [
+    ['Front', {}],
+    ['3/4', { yaw: 40 }],
+    ['Side', { yaw: 90 }],
+    ['Back', { yaw: 180 }],
+    ['Arm raised', { pose: up, room: 1.6 }],
+    ['Arm raised, back', { pose: up, yaw: 180, room: 1.6 }],
+    ['Knee and elbow bent', { yaw: 50, pose: { leftUpperLeg: [1, 0, 0], leftLowerLeg: [-1.4, 0, 0], leftLowerArm: [0, -1.6, 0] } }],
+    ['Head turned', { pose: { head: [0, 0.7, 0] } }],
+  ]
+  window.sheet = (faceOnly) => {
+    const shots = faceOnly ? FACE : [...BODY, ...FACE]
+    const out = document.createElement('canvas'),
+      c = out.getContext('2d')
+    out.width = W * COLS
+    out.height = H * Math.ceil(shots.length / COLS)
+    c.font = '600 20px sans-serif'
+    c.imageSmoothingQuality = 'high'
+    shots.forEach(([label, view], i) => {
+      draw(view)
+      const x = (i % COLS) * W,
+        y = Math.floor(i / COLS) * H
+      c.drawImage(gl.domElement, x, y, W - 2, H - 2)
+      const lost = Object.keys(view.on ?? {}).filter((n) => !vrm.expressionManager?.getExpression(n))
+      c.fillStyle = lost.length ? '#ff9c9c' : '#fff'
+      c.fillText(lost.length ? `${label} · MISSING ${lost}` : label, x + 14, y + 30)
+    })
+    return out.toDataURL('image/png')
+  }
+  window.ready = true
+</script>

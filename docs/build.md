@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Porting checklist](porting.md) · [Runnable source map](../reference/README.md)
 
+![Three views of the finished avatar: relaxed, winking and turned to show the ear and hair](figures/portrait.webp)
+
 This is the case study. For a different avatar, start with the [master guide](master-guide.md). Reuse the checks and the order of work. The vertex numbers, weights and millimetre measurements below belong to this project.
 
 ## What Meshy supplied

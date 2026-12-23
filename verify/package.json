@@ -2,6 +2,7 @@
   "dependencies": {
     "@pixiv/three-vrm": "^3.6.1",
     "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright-core": "^1.66.1",
     "three": "^0.187.0"
   }
 }

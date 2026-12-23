@@ -1,85 +1,77 @@
+![Midnight Violet beside the title AI VTuber Model Tools](docs/figures/banner.webp)
+
 # Build your own 3D VTuber with AI
 
-Use your character, your files and the AI assistant you prefer. This guide takes you from a picture, an AI-generated 3D model or an existing avatar to a **VRM that can blink, speak and move**. It also shows how to fix one problem without losing the parts you like.
+AI model generators can make a great-looking character, but the face is usually frozen. This repo helps you and your AI assistant turn that model into a **VRM avatar that blinks, talks, smiles and moves**.
 
-**[Read the master guide](docs/master-guide.md)** · [Copy the starter prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point) · [Fix a specific problem](docs/diagnostics.md#fault-isolation) · [Open the local inspector](#look-at-the-moving-model)
+**[Start here](#start-here)** · [Full guide](docs/master-guide.md) · [What good looks like](docs/quality.md) · [Fix a problem](docs/diagnostics.md#fault-isolation) · [AI assistants read this](AGENTS.md)
 
-![Three views of the example avatar with a relaxed expression, a wink and smile, and a turn showing the ear and hair](docs/figures/portrait.webp)
+## Meet Midnight Violet
 
-*Midnight Violet is the worked example. These are renders of the actual avatar. You can follow the guide without her files or an existing rig.*
+<img align="right" width="330" src="docs/figures/talking.webp" alt="Looping clip of Midnight Violet blinking, talking, smiling and winking">
 
-## Start with what you have
+She started as a model from [Meshy](https://www.meshy.ai/) with a painted-on face that could not move. Everything you see moving here was added afterwards:
 
-| I have… | My first step |
-| --- | --- |
-| A picture or character idea | [Make a 3D starting model with Meshy or another tool](docs/master-guide.md#where-meshy-fits) |
-| A GLB that walks but cannot talk | [Check the body rig and face separately](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) |
-| A mesh with no working rig | [Fit a humanoid and test the first export](docs/master-guide.md#4-establish-the-first-working-export) |
-| A VRM that looks wrong or tracks badly | [Test the eyes, mouth, clothing and physics](docs/motion.md) |
-| A good-looking model and an older avatar that moves better | [Decide what to keep from each](docs/porting.md) |
-| A previous chat that lost track of the changes | [Give the next assistant the last good version and test results](docs/master-guide.md#9-carry-the-result-into-the-next-chat) |
+- eyelids that close, one at a time or together
+- lips that open, with teeth and a tongue behind them
+- smiles, grins, pouts and speech shapes
+- hair and an earring that swing
+- a hair clip, ear cuff and choker you can switch off
 
-## Give this to your AI
+These are pictures of the real avatar, not concept art. Her model files are private, but [how she was built](docs/build.md) is all here.
 
-Paste this into ChatGPT, Claude or another assistant. Fill in the brackets and attach your model privately if the assistant can work with files. For a detailed version, use the [full prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point). If your assistant cannot open links, paste the relevant section into the chat.
+<br clear="right">
+
+![Six faces: relaxed, wink, grin, laugh, pout and talking](docs/figures/expressions.webp)
+
+![Full body from the front, three-quarter view, back and waving](docs/figures/turnaround.webp)
+
+**Before and after.** The Meshy model is on the left and the finished avatar is on the right.
+
+![Midnight Violet as supplied by Meshy, then finished, from the same angle](docs/figures/source.webp)
+
+## Start here
+
+1. **Get a 3D model.** Use a GLB or VRM you already have, or [make one from a picture](docs/master-guide.md#if-you-only-have-a-picture-or-description).
+2. **Open an AI assistant that can work with files and run code.** Use the strongest one you have. This is hard work for an AI, and a chat that can only talk cannot edit a model.
+3. **Attach your model, paste this and fill in the brackets.**
 
 ```text
-Help me build my own 3D VTuber using this guide
-https://github.com/billyke2000s/Ai-vtube-model-tools-/blob/main/docs/master-guide.md
+Help me turn my 3D model into a VTuber avatar.
+Use this repo: https://github.com/billyke2000s/Ai-vtube-model-tools-
+Read AGENTS.md first and follow it, then docs/quality.md.
 
-My target is [app and device]. I have [files]. Keep [details I like].
-First fix [one problem and when it happens].
+My files: [what you are attaching]
+My VTuber app and device: [for example VCam Camera on Android]
+Keep these exactly as they are: [face, hair, outfit]
+Fix or add this first: [one thing]
 
-Inspect my files before editing. Tell me what is already rigged, what
-drives the eyes and mouth, and what is missing. Use my own measurements.
-Work on a copy. Show a matched before and after, reopen the export and
-tell me which tests ran and which still need my device.
+Use my model. Never replace it with a new character made of simple shapes.
+Work on a copy. After each change, run the strict check, take the photo
+sheet, look at it yourself and show it to me. Tell me what still looks wrong.
 ```
 
-A screenshot can show the symptom. An assistant with access to the model can inspect the cause. The optional viewer below creates a more specific prompt from your file, even if you only want to share text.
+**Expect to go back and forth.** Midnight Violet took many versions. Fix one thing at a time and keep every version that works.
 
-## What Meshy contributed in the example
+## Find what you need
 
-We used an animated **Meshy-labelled GLB** as the visual starting point for Midnight Violet. It supplied the textured character, proportions and body rig. It had three movement clips and zero facial shape keys. An earlier VRM supplied useful humanoid and hand data. Later passes built moving eyelids, lips, teeth, expression controls, hair motion and jewellery.
+| I want to | Go to |
+| --- | --- |
+| Build an avatar from start to finish | [Full guide](docs/master-guide.md) |
+| Know if my model is any good | [What good looks like](docs/quality.md) |
+| Fix something that looks wrong | [Troubleshooting](docs/diagnostics.md#fault-isolation) |
+| Improve blinking, speech or hair movement | [Motion](docs/motion.md) |
+| Give my AI a prompt for one job | [Prompts](docs/ai-workflow.md) |
+| Turn accessories on and off | [Switches](docs/switches.md) |
+| Use separate accessories in VCam Camera on Android | [VCam](docs/vcam.md) |
+| Set up Warudo, VSeeFace or VCam | [Apps](docs/apps.md) |
+| Combine a good-looking model with a better rig | [Porting](docs/porting.md) |
 
-[Compare the source and result](docs/master-guide.md#where-meshy-fits) · [Read the build history](docs/build.md) · [Browse the case-specific scripts](reference/README.md)
+## The tools
 
-## Optional local tools
+Choose **Code → Download ZIP**, extract it and run these from the folder containing this README. Keep your models in a separate private folder. The examples use one called `avatars` next to this folder. Your files stay on your computer, and the original model is never changed.
 
-Choose **Code → Download ZIP** on GitHub and extract it. Run the commands from the folder containing this README. Keep character files in a separate private folder. The examples use a sibling directory called `avatars`.
-
-### Look at the moving model
-
-With Node.js and npm installed, run the following commands. The tested version was Node 24.
-
-```sh
-npm ci --prefix verify
-node verify/preview.mjs
-```
-
-1. Open [the local viewer](http://127.0.0.1:4317/) in a WebGL2 browser. Select **Open model** and choose a self-contained GLB or VRM.
-2. Drag to turn, zoom, and click the problem area. Try **Mesh visibility** or move an expression slider if available.
-3. Choose **AI brief**. Add the target app, the first problem and what should stay the same. Review it, then choose **Copy brief** or **Save .txt**.
-
-The viewer reads the model locally. It includes structural counts and an optional surface location in the brief. The filename, author and custom object names stay out of that text. You decide what to share. Stop the server with Ctrl+C.
-
-<details>
-<summary>See the inspector with a face selected</summary>
-
-![Avatar inspector showing the face, a clicked triangle and UV, expression switches and the AI brief button](docs/figures/inspector.jpg)
-
-</details>
-
-### Inspect a model
-
-Python 3.10 or later is enough for this route. On Windows you can use `py -3` in place of `python`. Replace the example paths with your own.
-
-```sh
-python tools/vrm_tools.py inspect "../avatars/model.glb"
-python tools/vrm_tools.py inspect "../avatars/avatar.vrm" --json > "../avatars/report.json"
-```
-
-The detailed report includes names and bindings. Check it before sharing. Use the [inventory guide](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) to interpret the results.
+You need [Python](https://www.python.org/) 3.10 or later. On Windows you can type `py -3` instead of `python`. The `node` commands also need [Node.js](https://nodejs.org/), with `npm ci --prefix verify` run once.
 
 ### Check it is a real avatar
 
@@ -89,33 +81,38 @@ python tools/strict_check.py "../avatars/avatar.vrm"
 
 This fails a VRM that is built from stretched balls, bends nowhere, or has a missing or fake blink or mouth. Add `--mask` if the face is not meant to move. It cannot judge looks, so a clean result only means the file is ready for someone to look at.
 
-### Make a switch
-
-For a VRM 0.x with a separate mesh named `Hat`, create [a configuration using your own measurements](docs/switches.md#make-a-configuration). Then run the following commands.
+### Take the photo sheet
 
 ```sh
-python tools/vrm_tools.py switches "../avatars/avatar.vrm" "../avatars/switched.vrm" "../avatars/hat.json"
-node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
-python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/Embedded.zip"
+node verify/photos.mjs "../avatars/avatar.vrm" "../avatars/sheet.png"
 ```
 
-### Which ZIP should I make?
+One picture with 16 views: every side, a raised arm, a bent knee, eyes shut, a wink and an open mouth. It uses the Chrome or Edge you already have. Add `--face` for the face only.
 
-| Desired result | Package |
-| --- | --- |
-| A single fitted avatar with switchable parts | [Embedded](docs/switches.md) contains one VRM. Use a compatible app’s mesh or expression controls. |
-| Separate items in VCam Camera’s Android Accessories tab | [VCam](docs/vcam.md) contains a base VRM and one GLB per item. Extract the ZIP, select the base and import each GLB through **Accessories → Add → Files** with Pro. |
+### Look at the moving model
 
-For the second route run `python tools/vcam_pack.py "../avatars/switched.vrm" "../avatars/VCam.zip" "../avatars/hat.json"` after checking the [input requirements](docs/vcam.md#input-contract).
+```sh
+node verify/preview.mjs
+```
 
-## What works on which files
+Open [the local viewer](http://127.0.0.1:4317/) and choose **Open model**. Turn the model, click a problem or move an expression slider. **AI brief** writes a description you can paste into a chat, without file, author or object names. Press Ctrl+C to stop.
 
-- **GLB and VRM 0.x or 1.x** support inventory and local inspection. The viewer requires embedded assets. Its expression controls depend on the loaded VRM.
-- **VRM 0.x** supports [binding and spring adjustments](docs/motion.md), [embedded switches](docs/switches.md) and [separate VCam export](docs/vcam.md) on supported layouts. The single-VRM ZIP command also accepts VRM 1.x.
-- **New geometry and rigging** require a suitable editor or a file-capable assistant. The viewer helps diagnose problems. The scripts under `reference/` use one character’s measurements. [Adapt the method](docs/porting.md) before attempting another build.
+### Inspect a model
 
-## More help
+```sh
+python tools/vrm_tools.py inspect "../avatars/model.glb"
+```
 
-[Step-by-step AI prompts](docs/ai-workflow.md) · [Instructions for coding agents](AGENTS.md) · [Private worksheet](examples/landmarks.md) · [Windows and Android setup](docs/apps.md) · [Validation](docs/diagnostics.md#release-checks) · [Example results](docs/build.md#measured-results)
+This lists what is inside a GLB or VRM. Add `--json` for the full report, which includes names, so check it before sharing.
 
-Run `python -m unittest discover -s tests -v` and `node --test verify/brief.test.mjs` to test the portable tools without downloading a character. The public examples include static renders and a viewer screenshot. The model files, original texture maps and personal camera captures stay private.
+### What works on which files
+
+| Tool | GLB | VRM 0.x | VRM 1.x |
+| --- | --- | --- | --- |
+| Viewer and `inspect` | Yes | Yes | Yes |
+| Strict check and photo sheet | No | Yes | Yes |
+| One-model ZIP (`pack`) | No | Yes | Yes |
+| [Switches](docs/switches.md) and [tuning](docs/motion.md) | No | Yes | No |
+| [VCam accessory pack](docs/vcam.md) | No | Yes | No |
+
+**These tools check and adjust avatars. They do not make one by themselves.** Your AI, or you in a 3D editor, still builds the eyelids, mouth and rig. The scripts in [reference](reference/README.md) are the ones used on Midnight Violet. They are there to learn from and will not run on a different model.

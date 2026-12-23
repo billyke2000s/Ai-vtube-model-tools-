@@ -1,6 +1,8 @@
-# Working with a coding assistant
+# Prompts for your AI assistant
 
 [Overview](../README.md) · [Blank worksheet](../examples/landmarks.md) · [Troubleshooting](diagnostics.md)
+
+Every prompt here works best after the assistant has read [AGENTS.md](../AGENTS.md). Ask for the [photo sheet](quality.md) after each one.
 
 For a fresh chat, begin with the [starter prompt](master-guide.md#1-give-your-assistant-a-useful-starting-point). Use the prompts below one at a time for the stage you are working on. You can paste them into ChatGPT, Claude or another assistant. If the assistant has no editor access, ask for concrete steps and expected results in your own software.
 

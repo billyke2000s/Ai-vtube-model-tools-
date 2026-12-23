@@ -1,6 +1,6 @@
 # Build a 3D VTuber with an AI assistant
 
-[Home](../README.md) · [Prompts for individual fixes](ai-workflow.md) · [Local inspector](../README.md#look-at-the-moving-model) · [Worked example](build.md)
+[Home](../README.md) · [What good looks like](quality.md) · [Prompts for individual fixes](ai-workflow.md) · [Local inspector](../README.md#look-at-the-moving-model) · [Worked example](build.md)
 
 Start with your own character. Your first target is a file that opens in your chosen app, still looks like your character, turns its head, blinks and speaks. You can get there from a picture, a generated mesh, a rigged GLB or an existing VRM. Skip the stages you can already demonstrate.
 
@@ -151,6 +151,7 @@ For both editions, compare the bare base against the complete avatar with all se
 
 Extract the delivery ZIP into an empty folder. Open its contents. A successful editor preview can hide missing textures, missing expression bindings or an old model in the app cache.
 
+- **Strict check and photo sheet.** Run both and go through [every picture](quality.md#check-every-picture).
 - **File check.** Inspect the exported format, missing resources, triangle counts, expression names and springs. Check [validation results](diagnostics.md#release-checks).
 - **Movement check.** Recreate the same views and poses on the exported bytes. Test the previous defect and a nearby area that should have stayed the same.
 - **Device check.** Record a neutral face, soft syllable, held vowel, smile, two winks, slow turn, quick stop and overhead wave. Reopen the app and check what it remembered. Record the app and version actually tested.
