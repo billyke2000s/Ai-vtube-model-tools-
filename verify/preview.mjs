@@ -2,10 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 const paths = new Map([
   ['/', 'viewer.html'],
-  ...['brief', 'audit', 'structure', 'geometry', 'builder', 'samples'].map((n) => [
-    '/' + n + '.mjs',
-    n + '.mjs',
-  ]),
+  ['/brief.mjs', 'brief.mjs'],
   ['/viewer.js', 'viewer.js'],
   ['/vrm.js', 'node_modules/@pixiv/three-vrm/lib/three-vrm.module.js'],
   ...['three.module.js', 'three.core.js'].map((n) => ['/' + n, 'node_modules/three/build/' + n]),

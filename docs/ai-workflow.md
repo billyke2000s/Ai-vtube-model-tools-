@@ -1,71 +1,52 @@
-# Working with an AI assistant
+# Working with a coding assistant
 
-[Home](../README.md) · [Master guide](master-guide.md) · [Practice exercise](quickstart.md) · [Private worksheet](../examples/landmarks.md)
+[Overview](../README.md) · [Blank worksheet](../examples/landmarks.md) · [Troubleshooting](diagnostics.md)
 
-Give the assistant the [starter prompt](master-guide.md#1-give-your-assistant-a-useful-starting-point) and your own goals. You can also paste the text from **AI brief** in the [local inspector](../README.md#look-at-the-moving-model). If your chat has no access to files or code execution, use it to choose tests, interpret evidence and guide editor work. A link alone gives no access to your local models.
+For a fresh chat, begin with the [starter prompt](master-guide.md#1-give-your-assistant-a-useful-starting-point). Use the prompts below one at a time for the stage you are working on. You can paste them into ChatGPT, Claude or another assistant. If the assistant has no editor access, ask for concrete steps and expected results in your own software.
 
-## A complete request for a file-capable assistant
+If a chat has become confused, attach the best working revision, the failed view and the [short handover](master-guide.md#9-carry-the-result-into-the-next-chat). Name the one improvement that matters next. Include a protected view so a correction to the profile cannot silently change the front.
 
-```text
-Help me create or improve my own 3D VTuber. Read the instructions at
-https://github.com/billyke2000s/Ai-vtube-model-tools-/blob/main/AGENTS.md
-and follow the path in docs/master-guide.md that fits my inputs.
+## Prepare the handoff
 
-My intended performance and target app are [fill in].
-My inputs are [files, artwork or description].
-I want to keep [visual features, motion, compatibility and rights].
-I will call the result successful when [observable action].
+Keep an immutable source, the last working export and a revision folder. Run [the inventory](../README.md#inspect-a-model). If you are sharing material with a service, choose only the assets and metadata that you have permission to provide. A cropped screenshot of a glitch, its angle and the relevant mesh names can sometimes be enough.
 
-Use the actual files if available. Work on new revisions. Keep my private
-assets out of public repositories. Treat the published case as an example.
-For every relevant feature, record the current evidence, the missing
-behaviour, the proposed action and the test that would justify it.
-Separate facts from guesses. If something already works, preserve it.
+### Example of a useful repair request
 
-Build the smallest useful version. Reopen it. Compare matched renders,
-test the requested actions and check a feature that should stay unchanged.
-If a check fails, isolate the first failing stage, change one cause and
-rerun the check. Continue as far as the available tools and files permit.
-Return the actual output when possible, with a brief change log, evidence,
-remaining limitations and a short handover. Mark device tests pending
-unless they were actually performed.
-```
+> Turning the head about 30° shows a skin-coloured triangle between the inner hair edge and the lips. The front view already looks right. Reproduce the side view and identify which surface draws the triangle before painting anything. Check the same angle after the repair and show that the cheek colour stayed intact.
 
-## Choose the next instruction from the evidence
+![The same view before and after resolving the skin patch at the hair edge](figures/hair.webp)
 
-These prompts are independent. Use only the one that advances the current task. A new build without a known problem can start at step 1. A finished avatar awaiting release can start at step 8.
+This [worked repair](diagnostics.md#worked-example-with-a-skin-coloured-lock-of-hair) is a pattern for reporting an issue. Substitute your own symptom, camera angle and feature to preserve.
 
-| Stage | Instruction you can paste |
-| --- | --- |
-| 1. Source | Identify the role of each input. If I only have art, make a 3D construction plan with front, side and rear checks. Identify the decisions a single drawing leaves open. |
-| 2. Performance | Translate my goal into observable checks. Identify the required app, supported output version, input source, intended movement and features to preserve. Use the details I have already given. |
-| 3. Inventory | Inspect each revision separately. For GLB or VRM run the local audit. Distinguish body motion, raw shape keys, bound expressions, material states and spring data. List unknowns explicitly. |
-| 4. Discovery | Test the actions my character needs. Look for a failed expectation or an unverified control. If all pass, leave the rig alone. If one fails, save the exact camera, input and first failing step. |
-| 5. Plan | Give a short table of features to keep, test, build or repair. Decide which editor or supported command fits each action. Use this file’s own bones, surfaces, axes and units. |
-| 6. Build | Work on a new revision. Establish a minimal export before optional detail. Preserve the existing controls, materials and author information. Verify the input pose and proposed mappings before conversion. |
-| 7. Inspect | Show rest, profile, the requested action and one protected view. Use a fixed camera for matching before and after. For a visual failure, isolate material, geometry and deformation independently. |
-| 8. Test | Reopen the saved output. Sweep the actual controls. For a seam, use point IDs from my export. Compare combined controls and check a nearby surface. Separate direct movement from live tracking. |
-| 9. Correct | Repeat the smallest failing test. Make one justified change and repeat both it and the protected test. If a regression appears, go back to the last good revision and try a different explanation. |
-| 10. Deliver | Package only what the requested app can use. Test the extracted files. Report confirmed changes, warnings and pending device checks. Save the last good revision and a short handover. |
+### Pass 1 · Inventory
 
-## What different files should produce
+> Read this repository's README and porting guide. Inspect my supplied model without writing to it. Report the exact format, primitive and texture layout, coordinate axes, joint maps, face targets, VRM bindings, springs, missing components and external files. Explain what you measured, what is inferred and what remains unknown. If I provided a source mesh and a working VRM, list what is worth retaining from each. Make a landmark worksheet for my files. Do not assume Midnight Violet's vertex indices, joint indices or dimensions.
 
-| Input and goal | A good assistant’s first move | Stop or advance when |
-| --- | --- | --- |
-| A sketch of a masked DJ who reacts to audio | Decide whether the mask should light up, deform or stay still. Check the host can drive that effect. | The chosen cue responds and resets cleanly. |
-| A walking humanoid GLB with no named mouth controls | Inspect raw targets and the jaw rig. Try existing movement before shaping new lips. | A demonstrated speech control exists or the missing mechanism is identified. |
-| Fern with a coat and tail | Pose the two raw targets. If speech is requested, check for other face mechanisms. | The assistant distinguishes the garment and tail from the face. |
-| A VRM with stable eye movement and a slipping wing | Reproduce the wing motion. Inspect root, weights, parent and spring settings. Preserve the eyes. | The wing moves as requested and the original gaze test still passes. |
-| A character that is fine locally but late on camera | Compare a direct control with a recorded host input. Isolate tracking, smoothing and duplicate sources. | The delay is traced to a stage or a specific test is still needed. |
-| A loose rigid pin | Choose the item route. Verify scale, anchor, forward direction and host attachment. | The pin stays in place and no body rig was added. |
+### Pass 2 · Establish a baseline
 
-## If a session goes off course
+> Render my original and current export with identical camera settings, front, both sides, back, three-quarter and underneath. Save neutral, wink, smile, jaw at 10% and 100%, head tilt and one raised arm. Give each frame a reproducible camera and pose record. Identify the failing view and a protected region that already looks correct. Keep all private data in the working directory.
 
-Send the [handover](master-guide.md#9-carry-the-result-into-the-next-chat), the best working export and one clear expectation. Try this prompt.
+### Pass 3 · Repair a visual issue
 
-> Pause speculative changes. Show the evidence for the last decision. Return to my last good version, reproduce the failure and give me one test that separates the two most likely causes. Keep everything unrelated intact.
+> Reproduce the highlighted defect on the actual mesh. Report the first visible primitive, triangle, rest and posed positions, UV, texture pixel, joint weights and any active morphs. Hide the suspect surface to distinguish painted colour, a hole, geometry behind it or a bad deform. Make the smallest supported repair on a fresh output. Compare the original crop and matching mobile crop, then orbit across both edges. If a screenshot is the only available evidence, label the diagnosis provisional.
 
-For a concrete example of this method, see the [surface investigation](diagnostics.md#worked-example-with-a-skin-coloured-lock-of-hair). It applies only when the symptom matches.
+### Pass 4 · Facial performance
+
+> List the input expression names actually exposed by my host and map them to existing target names. Measure the centre and corner lip gaps at 0, 10, 25, 50, 75 and 100% input. Test direct jaw motion separately from vowels and combined smile. Keep teeth, tongue and lining synchronised. Prove that mouthClose seals an open jaw. Check each eye alone from above and below and repeat while the head turns. Explain any difference between a direct slider result and live camera tracking.
+
+### Pass 5 · Costume and springs
+
+> Compare a relaxed pose with an overhead wave. Locate unwanted arm influence on the torso and measure it before and after. Preserve useful sleeve deformation. Inspect each secondary branch for a parent, weighted mesh, tail and collider clearance. Keep attachment points fixed. Test a turn, sudden stop and return to rest. Record parameters, time step, peak displacement and any clipping. Never copy a spring group by guessed node index.
+
+### Pass 6 · Wardrobe controls and fit
+
+> Identify the exact host, tab and import path requested. Distinguish custom catalogue entries, VRM expressions and mesh visibility. For a fitted band, inspect the hidden back in a turntable view, measure height changes and check surface clearance with the head moving. Document the result separately from the closed-edge count.
+
+> Keep each accessory on a separately named mesh within the same avatar. Propose a safe mesh-local interior anchor for each and explain how you measured it. Preserve the ear, hair and underlying clothes. For VRM 0.x, generate a switches configuration for this file, add binary custom clips, and test all combinations against true mesh hiding at several angles. Identify which features the target app documents. Mark any host menu behaviour you could not test.
+
+### Pass 7 · Release
+
+> Produce a full export and a mobile export only if both are useful. For Embedded, pack just one VRM. For the VCam Accessories tab, make a separate ZIP with a base VRM free of the selected items, one textured GLB per item and import instructions. Document Pro, the manual import and the rigid attachment limit. Check the base by comparing it against true mesh removal. Verify mobile and full contents separately. Keep private models and media out of the public repository. Reopen the saved bytes, validate glTF and VRM behaviour, rerun all established pose checks and compare untouched expressions, materials, textures and spring settings against the baseline. Summarise the changes and disclose warnings or untested devices. Preserve the previous working revision.
 
 ## Bug report template
 
@@ -75,7 +56,7 @@ Copy the following fields into an issue. Remove names, tokens, file paths, priva
 Title
 Model format and revision
 Host, version, OS, device and camera input
-Package, import path or attachments if relevant
+Package edition, import path, visible item names and chosen attachment Type
 Expected result
 Actual result
 Steps to reproduce

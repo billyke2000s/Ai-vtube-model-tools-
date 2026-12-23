@@ -1,34 +1,6 @@
-# Find the first stage that fails
+# Debug a surface before editing it
 
 [Overview](../README.md) · [Porting guide](porting.md) · [Host checks](apps.md)
-
-## Fault isolation
-
-Start from the first behaviour that differs from the goal. A finished model with no known failure can go straight to [release checks](#release-checks). If you are starting from scratch, use the [build guide](master-guide.md).
-
-1. Record a short expectation, a reproducible input and the last stage where it worked. Keep one nearby feature as a control.
-2. Run the [file audit](quickstart.md#2-read-the-results-before-editing) on the original and the exported revision. Resolve structural errors before diagnosing motion. Record warnings separately.
-3. Hold the model, pose, camera and light constant. Change a single factor in the table. Repeat the same test in the editor, viewer and host where possible.
-4. State what changed, what stayed the same and what would disprove the leading explanation. If the evidence still fits two causes, run a distinguishing test before editing.
-5. Make one change on a fresh revision. Reopen it and repeat the original and protected tests. Revert a regression. Keep evidence for an issue the guide has never seen.
-
-| First failing stage | Distinguishing test | Next action if confirmed |
-| --- | --- | --- |
-| File fails to open | Verify glTF errors, resources, file type and extension support on the exact saved bytes. | Relink and embed assets or re-export to a supported layout. A renamed extension changes no data. |
-| Model invisible or wrong size | Frame the full model, inspect the active scene, bounds, opacity, culling and global scale. | Correct the affected transform or material. Preserve the bind pose. |
-| Mirrored, sideways or below the floor | Check the rest pose with tracker and camera mirroring disabled. Compare left and right joints and feet in world space. | Fix the export orientation or the host mirror setting at the first stage that diverges. |
-| Surface wrong at rest | Replace one material with a flat opaque test material. Hide one layer. Rotate the camera. | Follow the [surface probe](#pick-a-triangle) for UV, transparency or overlap. Inspect normals and winding if view-dependent. |
-| Distortion only when posed | Turn off secondary motion. Rotate one joint while other controls are neutral. | Check its pivot, inverse bind and local weight distribution. Test at two intermediate angles. |
-| A control moves nothing | Preview raw targets or bones, then the bound VRM expression, then live input. | Repair the first broken link. Keep working shapes when the issue is a mapping. |
-| Two working actions break together | Compare each control alone and their combination. Test half weights. | Inspect shared deltas, override rules, corrective shapes and duplicate input drivers. |
-| Delayed or unstable motion | Hold a direct input. Turn physics off. Re-enable one chain or input at a time. | Check smoothing, parent movement, timestep, anchor and collision settings. |
-| Slow or overheating on device | Use the same scene, lighting and resolution. Compare fewer visible layers, smaller maps and then lower geometry cost separately. | Optimise the measured bottleneck. Recheck silhouette and control response. |
-| Only the host or delivery differs | Extract to an empty directory, confirm the exact revision, disable other input sources and compare import settings. | Isolate the package, app version, format, preset mapping, cache or tracking setup. |
-| No row fits | Find the smallest visible part, shortest input sequence or earliest revision that still reproduces it. | Keep the cause open. Record a minimal example and two candidate explanations with different predicted outcomes. |
-
-## Pick a test by purpose
-
-A static part can have a valid zero-motion result. A moving appendage can need clearance, a servo can need a hard stop and a texture expression can need an image comparison. Choose a test that measures the requested effect. For a VRM surface pair, see [point measurements](quickstart.md#measure-your-own-points). Use a fixed camera for pixel tests.
 
 ## Pick a triangle
 
@@ -39,7 +11,6 @@ Run `npm ci --prefix verify` once, then `node verify/preview.mjs`. Open [the loc
 | Readout | Meaning |
 | --- | --- |
 | Mesh / primitive / triangle | Zero-based identifiers within this export. The face number is relative to the loaded primitive. |
-| Point ID | Mesh, primitive and vertex for the triangle corner with the largest barycentric weight. Pick again after topology changes. |
 | World m | Hit position in the posed viewer scene. VRM 0.x may be rotated to face the camera. |
 | Rest local | Same barycentric point on the mesh's original position attribute, before morphs, skinning and scene transforms. |
 | UV0 | Raw interpolated first UV set. It can differ from the texture transform. |
@@ -71,9 +42,7 @@ The final case check scans the first warm transition in a fixed cheek region for
 
 For a hit with barycentric weights `a`, `b` and `c`, add the three UVs weighted by those values. With a conventional top-left image, untransformed UV0 and no wrapping, the approximate location is `floor(u × width), floor(v × height)` clamped to image bounds. For bilinear filtering, the continuous sample lies at `u × width − 0.5, v × height − 0.5`. Inspect all four texels and the surrounding gutter. Check texture transforms, UV set, wrap mode and vertical origin first. A chart can appear correct at 100% and still bleed when reduced.
 
-## More examples from Midnight Violet
-
-Use these only if they match the observed symptom. The general procedure above applies to other characters.
+## Fault isolation
 
 | Symptom | Quick discriminator | Next action |
 | --- | --- | --- |
@@ -92,20 +61,8 @@ Use these only if they match the observed symptom. The general procedure above a
 
 ### Any self-contained avatar
 
-Replace the paths with your own files. Run `npm ci --prefix verify` once. Use a second file for comparison when you have a baseline.
-
 ```sh
-node verify/doctor.mjs audit "../avatars/final.vrm"
-node verify/doctor.mjs compare "../avatars/previous.vrm" "../avatars/final.vrm"
-node verify/check.mjs "../avatars/final.vrm"
-python tools/vrm_tools.py pack "../avatars/final.vrm" "../avatars/ready.zip"
-```
-
-Extract the archive to a new folder. Open and audit its exact contents. Check the requested action, a protected action and the intended host. Write down the app version, device, tracking source and frame rate. Mark a test pending if no device was available. For a loose prop use `audit FILE --goal item` and verify the pivot in its host. For VRM 0.x switch builds, use the optional test below.
-
-### Optional switch checks
-
-```sh
+python -m unittest discover -s tests -v
 python tools/vrm_tools.py inspect "../avatars/switched.vrm" --json > ../avatars/report.json
 node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
 python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/ready.zip"

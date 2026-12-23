@@ -2,19 +2,13 @@
 
 [Overview](../README.md) · [Build history](build.md) · [Device tests](apps.md#device-check-before-going-live)
 
-## Decide what should move
-
-Choose the requested input and the expected result on your own character. For a hinged beak, measure rotation and contact. For a graphic display, inspect the visible state and return to idle. For a wing or cable, compare a fixed root and moving tip. If two surface points matter, use [point measurements](quickstart.md#measure-your-own-points) on your own export. Keep a working jaw or eye rig when the only failure is the host mapping.
-
-For a voice-driven avatar, test a sustained sound and silence. For a camera-driven avatar, test silent movement as well as speech. For manually triggered expressions, test the hotkey independently. Check the live signal separately from the model. The steps below assume a morph-driven face. Substitute your actual controls and skip absent features that the design does not require.
-
 ## Find which part of the system is limiting speech
 
 The host measures the face or audio. It maps that measurement to an expression. The VRM group binds one or more mesh targets. Each target adds a vertex displacement. A stronger jaw shape can help a weak response, but it cannot recreate motion the camera never sent.
 
-1. Use the viewer on an unpacked VRM. Reset expressions, then move the opening control, for example `jawOpen`, through 0, 10, 25, 50, 75 and 100. Watch lips, chin, teeth and tongue from the front and side.
+1. Use the viewer on an unpacked VRM. Reset expressions, then move just `jawOpen` through 0, 10, 25, 50, 75 and 100. Watch lips, chin, teeth and tongue from the front and side.
 2. Repeat separately with vowels. The runtime names in three-vrm can be `aa`, `ih`, `ou`, `ee` and `oh`. The original VRM 0.x groups here are `A`, `I`, `U`, `E` and `O`.
-3. If the rig supports a separate lip seal, hold the jaw open and raise `mouthClose` by the same amount. The lips should meet while the chin remains down. Test a smile and a wink over speech.
+3. Hold the jaw open and raise `mouthClose` by the same amount. The lips should meet while the chin remains down. Test a smile and a wink over speech.
 4. Repeat in the host with one input source. If the slider responds to 10% but live input remains zero, check the tracker calibration, dead zone and mouth input selection. If the avatar reaches its maximum early, check for two sources controlling the same opening. A flat or delayed live signal needs attention upstream.
 5. Record at the intended frame rate. Compare a soft syllable, held A, rounded O, closed M and wide smile. Change one setting between takes.
 

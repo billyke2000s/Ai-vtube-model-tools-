@@ -1,107 +1,113 @@
 # Build your own 3D VTuber with AI
 
-Bring a drawing, a generated 3D model, an existing VRM or just an idea. Start by deciding what **your character** should do on camera. Find out what the file already supports, build the missing parts and test the result in your app. A working model can pass through this process with no edits.
+Use your character, your files and the AI assistant you prefer. This guide takes you from a picture, an AI-generated 3D model or an existing avatar to a **VRM that can blink, speak and move**. It also shows how to fix one problem without losing the parts you like.
 
-**[Master guide](docs/master-guide.md)** · [Run the examples](docs/quickstart.md) · [Instructions for an AI assistant](AGENTS.md) · [Diagnose an unfamiliar problem](docs/diagnostics.md)
+**[Read the master guide](docs/master-guide.md)** · [Copy the starter prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point) · [Fix a specific problem](docs/diagnostics.md#fault-isolation) · [Open the local inspector](#look-at-the-moving-model)
 
-| Orbit · robot | Fern · fox pilot | Indigo · human |
-| --- | --- | --- |
-| ![Orbit smiling in the 3D viewer](docs/figures/orbit.jpg) | ![Fern in the viewer with upright ears and an orange muzzle](docs/figures/fern.jpg) | ![Indigo in the viewer with purple hair and a coral collar](docs/figures/indigo.jpg) |
-| Test blinks, speech and a smile. | Move the coat and tail. Check what the face can do. | Check a different head shape and limb lengths. |
+![Three views of the example avatar with a relaxed expression, a wink and smile, and a turn showing the ear and hair](docs/figures/portrait.webp)
 
-These are small practice models generated locally from [source code](verify/samples.mjs). A fourth example, a star pin, exercises the item workflow. You can try all four without sharing a file, creating an account or paying for a generator.
-
-## Give this to your AI
-
-Paste this into a new chat. Add the information you know. Attach a private copy of your files if the assistant can work with them and you have permission to share them.
-
-```text
-Use https://github.com/billyke2000s/Ai-vtube-model-tools-
-Read AGENTS.md and docs/master-guide.md. Help me build my own 3D VTuber.
-
-I have [files or concept]. My target is [app, platform and device].
-I want [what the character should do]. Preserve [features I like].
-
-Inspect my inputs. List what already works, what is missing for my goal,
-and what needs a visual or device test. Choose a route for this character.
-If a feature works, preserve it. If there is no defect, skip repairs.
-Use my measurements. Keep originals intact. Build the smallest working
-version you can, then test, improve and reopen the exact files I will use.
-Show evidence and say which tests are still pending.
-```
-
-If the assistant cannot open GitHub, paste the [guide](docs/master-guide.md) and your results. Text and screenshots can guide a diagnosis. Editing a rig requires the files and suitable tools.
+*Midnight Violet is the worked example. These are renders of the actual avatar. You can follow the guide without her files or an existing rig.*
 
 ## Start with what you have
 
-| Starting material or goal | First useful action |
+| I have… | My first step |
 | --- | --- |
-| A sketch, prompt or reference art | [Create and inspect a 3D source](docs/master-guide.md#if-you-only-have-a-picture-or-description) |
-| Static mesh, OBJ, FBX or Blender project | [Fit the skeleton and test one joint](docs/master-guide.md#4-establish-the-first-working-export) |
-| Skinned GLB with or without motion clips | [Audit the source, inspect the proposed mapping and choose an export route](docs/quickstart.md#build-a-vrm-1-copy-from-a-suitable-glb) |
-| Existing VRM or two revisions | [Measure movement and compare coverage](docs/quickstart.md#measure-your-own-points) |
-| Creature, mask, mechanical face or separate prop | [Choose controls for this anatomy](docs/master-guide.md#choose-controls-for-this-character) |
-| Two different models you want to combine | [Align and evaluate each source](docs/porting.md) |
-| An unexpected result or an app-only issue | [Narrow down the first failing stage](docs/diagnostics.md) |
-| A good result you want to continue in another chat | [Save a handover](docs/master-guide.md#9-carry-the-result-into-the-next-chat) |
+| A picture or character idea | [Make a 3D starting model with Meshy or another tool](docs/master-guide.md#where-meshy-fits) |
+| A GLB that walks but cannot talk | [Check the body rig and face separately](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) |
+| A mesh with no working rig | [Fit a humanoid and test the first export](docs/master-guide.md#4-establish-the-first-working-export) |
+| A VRM that looks wrong or tracks badly | [Test the eyes, mouth, clothing and physics](docs/motion.md) |
+| A good-looking model and an older avatar that moves better | [Decide what to keep from each](docs/porting.md) |
+| A previous chat that lost track of the changes | [Give the next assistant the last good version and test results](docs/master-guide.md#9-carry-the-result-into-the-next-chat) |
 
-## Look at the moving model
+## Give this to your AI
 
-Download the repository with **Code → Download ZIP**, extract it and open a terminal in the folder containing this README. With [Node.js](https://nodejs.org/) and npm installed, run the following commands. We tested Node 24.
+Paste this into ChatGPT, Claude or another assistant. Fill in the brackets and attach your model privately if the assistant can work with files. For a detailed version, use the [full prompt](docs/master-guide.md#1-give-your-assistant-a-useful-starting-point). If your assistant cannot open links, paste the relevant section into the chat.
+
+```text
+Help me build my own 3D VTuber using this guide
+https://github.com/billyke2000s/Ai-vtube-model-tools-/blob/main/docs/master-guide.md
+
+My target is [app and device]. I have [files]. Keep [details I like].
+First fix [one problem and when it happens].
+
+Inspect my files before editing. Tell me what is already rigged, what
+drives the eyes and mouth, and what is missing. Use my own measurements.
+Work on a copy. Show a matched before and after, reopen the export and
+tell me which tests ran and which still need my device.
+```
+
+A screenshot can show the symptom. An assistant with access to the model can inspect the cause. The optional viewer below creates a more specific prompt from your file, even if you only want to share text.
+
+## What Meshy contributed in the example
+
+We used an animated **Meshy-labelled GLB** as the visual starting point for Midnight Violet. It supplied the textured character, proportions and body rig. It had three movement clips and zero facial shape keys. An earlier VRM supplied useful humanoid and hand data. Later passes built moving eyelids, lips, teeth, expression controls, hair motion and jewellery.
+
+[Compare the source and result](docs/master-guide.md#where-meshy-fits) · [Read the build history](docs/build.md) · [Browse the case-specific scripts](reference/README.md)
+
+## Optional local tools
+
+Choose **Code → Download ZIP** on GitHub and extract it. Run the commands from the folder containing this README. Keep character files in a separate private folder. The examples use a sibling directory called `avatars`.
+
+### Look at the moving model
+
+With Node.js and npm installed, run the following commands. The tested version was Node 24.
 
 ```sh
 npm ci --prefix verify
 node verify/preview.mjs
 ```
 
-1. Open [the local viewer](http://127.0.0.1:4317/) in a WebGL2 browser. Use **Try an example** or **Open model** for a self-contained GLB or VRM.
-2. Choose **Intended use** and **Face checks** to match your design. Expand **Checks and next steps**. The triangle budget is optional.
-3. Turn the camera, test available controls and click a surface. **Save views** downloads a six-view PNG. **AI brief** gives you editable text with the evidence for this file.
-4. Review the text before sharing. The generated brief omits the filename, author, raw object names and textures. The inspector processes the file locally. Stop the server with Ctrl+C.
+1. Open [the local viewer](http://127.0.0.1:4317/) in a WebGL2 browser. Select **Open model** and choose a self-contained GLB or VRM.
+2. Drag to turn, zoom, and click the problem area. Try **Mesh visibility** or move an expression slider if available.
+3. Choose **AI brief**. Add the target app, the first problem and what should stay the same. Review it, then choose **Copy brief** or **Save .txt**.
 
-![Local viewer showing Fern’s body, coat and tail hints, and the checks suggested for the face](docs/figures/practice.jpg)
+The viewer reads the model locally. It includes structural counts and an optional surface location in the brief. The filename, author and custom object names stay out of that text. You decide what to share. Stop the server with Ctrl+C.
 
-## Inspect a model
+<details>
+<summary>See the inspector with a face selected</summary>
 
-Use the Node tooling above for file validation, geometry checks and sampled VRM motion. From the same folder, try the following in a second terminal. The demo needs a new folder.
+![Avatar inspector showing the face, a clicked triangle and UV, expression switches and the AI brief button](docs/figures/inspector.jpg)
 
-```sh
-node verify/doctor.mjs demo practice
-node verify/doctor.mjs audit practice/orbit.vrm
-node verify/doctor.mjs audit practice/fern.glb --goal avatar --brief
-node verify/doctor.mjs compare practice/orbit.glb practice/orbit.vrm
-```
+</details>
 
-[Follow the complete exercise](docs/quickstart.md) to build and test a VRM 1 copy of a compatible skinned GLB. The builder needs a reviewed map. For a static object, rigging or new facial geometry, follow the [editor route](docs/porting.md).
+### Inspect a model
 
-**Python-only route.** Python 3.10 or newer can list the structure of a GLB, VRM 0.x or VRM 1.x without installing npm packages. On Windows, `py -3` can replace `python`. Substitute your private folder in these examples. The detailed inventory can contain names.
+Python 3.10 or later is enough for this route. On Windows you can use `py -3` in place of `python`. Replace the example paths with your own.
 
 ```sh
 python tools/vrm_tools.py inspect "../avatars/model.glb"
-python tools/vrm_tools.py inspect "../avatars/avatar.vrm" --json
+python tools/vrm_tools.py inspect "../avatars/avatar.vrm" --json > "../avatars/report.json"
 ```
 
-## Choose the delivery format
+The detailed report includes names and bindings. Check it before sharing. Use the [inventory guide](docs/master-guide.md#3-read-the-inventory-before-changing-geometry) to interpret the results.
 
-Check the [host and version](docs/apps.md) before committing to an exporter. The VRM 1 builder and the VRM 0.x editing tools serve different workflows.
+### Make a switch
 
-| Desired result | Route |
+For a VRM 0.x with a separate mesh named `Hat`, create [a configuration using your own measurements](docs/switches.md#make-a-configuration). Then run the following commands.
+
+```sh
+python tools/vrm_tools.py switches "../avatars/avatar.vrm" "../avatars/switched.vrm" "../avatars/hat.json"
+node verify/check.mjs "../avatars/switched.vrm" "../avatars/hat.json"
+python tools/vrm_tools.py pack "../avatars/switched.vrm" "../avatars/Embedded.zip"
+```
+
+### Which ZIP should I make?
+
+| Desired result | Package |
 | --- | --- |
-| One ready avatar | Test and distribute the chosen VRM. [Pack one VRM](docs/diagnostics.md#release-checks) if an archive is useful. |
-| Changes to existing VRM 0.x control weights or springs | [Tuning and motion tests](docs/motion.md) |
-| Fitted pieces switched in a compatible app | [Embedded mesh and expression switches for VRM 0.x](docs/switches.md) |
-| Separate tiles in VCam Camera’s Android Accessories tab | [VCam Pro pack](docs/vcam.md) with a base VRM and a separate GLB import per item |
+| A single fitted avatar with switchable parts | [Embedded](docs/switches.md) contains one VRM. Use a compatible app’s mesh or expression controls. |
+| Separate items in VCam Camera’s Android Accessories tab | [VCam](docs/vcam.md) contains a base VRM and one GLB per item. Extract the ZIP, select the base and import each GLB through **Accessories → Add → Files** with Pro. |
 
-## Worked example · Midnight Violet
+For the second route run `python tools/vcam_pack.py "../avatars/switched.vrm" "../avatars/VCam.zip" "../avatars/hat.json"` after checking the [input requirements](docs/vcam.md#input-contract).
 
-![The finished character at rest, smiling and winking, then turned to show the ear and hair](docs/figures/portrait.webp)
+## What works on which files
 
-The Meshy-labelled GLB supplied the textured character, proportions, body rig and three animation clips. It had no facial morph targets. An earlier VRM provided useful rig data. The moving eyelids, mouth, expressions and secondary movement took additional work. This is one build history. A different source can skip entire stages.
-
-[Compare source and result](docs/master-guide.md#where-meshy-fits) · [Read the build history](docs/build.md) · [Browse the case-specific scripts](reference/README.md)
+- **GLB and VRM 0.x or 1.x** support inventory and local inspection. The viewer requires embedded assets. Its expression controls depend on the loaded VRM.
+- **VRM 0.x** supports [binding and spring adjustments](docs/motion.md), [embedded switches](docs/switches.md) and [separate VCam export](docs/vcam.md) on supported layouts. The single-VRM ZIP command also accepts VRM 1.x.
+- **New geometry and rigging** require a suitable editor or a file-capable assistant. The viewer helps diagnose problems. The scripts under `reference/` use one character’s measurements. [Adapt the method](docs/porting.md) before attempting another build.
 
 ## More help
 
-[Prompts for each stage](docs/ai-workflow.md) · [Private worksheet](examples/landmarks.md) · [Visual tests](docs/diagnostics.md#fault-isolation) · [Portable checks](docs/quickstart.md#run-the-tests)
+[Step-by-step AI prompts](docs/ai-workflow.md) · [Instructions for coding agents](AGENTS.md) · [Private worksheet](examples/landmarks.md) · [Windows and Android setup](docs/apps.md) · [Validation](docs/diagnostics.md#release-checks) · [Example results](docs/build.md#measured-results)
 
-The public repository contains code, guides, original procedural examples and selected reference renders. Keep your editable models, texture maps, profiles and camera recordings private unless you decide to publish them.
+Run `python -m unittest discover -s tests -v` and `node --test verify/brief.test.mjs` to test the portable tools without downloading a character. The public examples include static renders and a viewer screenshot. The model files, original texture maps and personal camera captures stay private.
