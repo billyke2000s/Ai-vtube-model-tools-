@@ -8,7 +8,9 @@ AI model generators can make a great-looking character, but the face is usually 
 
 ## Meet Midnight Violet
 
-<img align="right" width="330" src="docs/figures/talking.webp" alt="Looping clip of Midnight Violet blinking, talking, smiling and winking">
+<p align="center">
+  <img width="330" src="docs/figures/talking.webp" alt="Looping clip of Midnight Violet blinking, talking, smiling and winking">
+</p>
 
 She started as a model from [Meshy](https://www.meshy.ai/) with a painted-on face that could not move. Everything you see moving here was added afterwards:
 
@@ -20,7 +22,6 @@ She started as a model from [Meshy](https://www.meshy.ai/) with a painted-on fac
 
 This is the real avatar, not concept art. See her [expressions](docs/motion.md), [full body](docs/master-guide.md#4-establish-the-first-working-export) and [before and after](docs/build.md#what-meshy-supplied). Her model files are private.
 
-<br clear="right">
 
 ## Start here
 
@@ -107,4 +108,4 @@ This lists what is inside a GLB or VRM. Add `--json` for the full report, which 
 | [Switches](docs/switches.md) and [tuning](docs/motion.md) | No | Yes | No |
 | [VCam accessory pack](docs/vcam.md) | No | Yes | No |
 
-**These tools check and adjust avatars. They do not make one by themselves.** Your AI, or you in a 3D editor, still builds the eyelids, mouth and rig. The scripts in [reference](reference/README.md) are the ones used on Midnight Violet. They are there to learn from and will not run on a different model ok.
+**These tools check and adjust avatars. They do not make one by themselves.** Your AI, or you in a 3D editor, still builds the eyelids, mouth and rig. The scripts in [reference](reference/README.md) are the ones used on Midnight Violet. They are there to learn from and will not run on a different model.
